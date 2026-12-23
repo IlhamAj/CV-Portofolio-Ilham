@@ -380,8 +380,17 @@ section:last-of-type{border-bottom:none;}
 .brand-mark{width:28px; height:28px; border-radius:8px; background:var(--accent); color:var(--accent-ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; font-size:0.78rem; transition:background-color .25s ease, color .25s ease;}
 /* FOTO PROFIL HEADER */
 .brand-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: transparent;
+  border: 2px solid var(--accent);
+  box-sizing: border-box;
   overflow: hidden;
   padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .brand-mark img {
@@ -390,6 +399,7 @@ section:last-of-type{border-bottom:none;}
   object-fit: cover;
   object-position: center;
   display: block;
+  background: transparent;
 }
 .nav-links{display:flex; gap:1.7rem; list-style:none; margin:0; padding:0;}
 .nav-links a{font-size:0.87rem; color:var(--text-muted); text-decoration:none; position:relative; padding:0.4rem 0; transition:color 0.15s;}
