@@ -603,3 +603,443 @@ var ORGANIZATIONS_DATA = [
     ]
   }
 ];
+
+/* ============================================================
+   METADATA KATEGORI PROYEK (pengelompokan berbaris)
+   ============================================================ */
+var PROJECT_CATEGORY_META = [
+  {
+    key: 'Project Based Learning',
+    title: 'Project Based Learning',
+    desc: 'Proyek akademik terapan lintas semester: UI/UX, video pembelajaran, podcast, IoT, game PC, hingga VR.'
+  },
+  {
+    key: 'Proyek Magang',
+    title: 'Proyek Magang',
+    desc: 'Produksi video pendek BTS & side konten Reels selama program magang di Luwis Photo Studio.'
+  },
+  {
+    key: 'Media Cetak',
+    title: 'Media Cetak',
+    desc: 'Arsip buletin kampus Paradigma Student Press dalam format PDF lokal siap baca dan unduh.'
+  },
+  {
+    key: 'Media Digital',
+    title: 'Media Digital',
+    desc: 'Produksi episode siniar (podcast) organisasi yang tayang di kanal YouTube.'
+  },
+  {
+    key: 'Pengabdian Masyarakat',
+    title: 'Pengabdian Masyarakat',
+    desc: 'Program sosial dan dokumentasi pengabdian mahasiswa bersama Paradigma Student Press.'
+  },
+  {
+    key: 'Tugas Akhir',
+    title: 'Tugas Akhir',
+    desc: 'Karya ilmiah metode campuran (EPIC Model) — dokumen PDF lokal siap baca di penampil terintegrasi.'
+  }
+];
+
+/* ============================================================
+   KEAHLIAN DAN KOMPETENSI (interaktif & terhubung ke bukti nyata)
+   targetType: 'project' | 'experience' | 'organization'
+   targetId  : ID item di PROJECTS / EXPERIENCES_DATA / ORGANIZATIONS_DATA
+   ============================================================ */
+var SKILLS_DATA = {
+  soft: [
+    {
+      id: 'public-speaking',
+      name: 'Public Speaking',
+      featured: true,
+      level: 'Utama',
+      summary: 'Terbiasa berbicara di depan forum, memandu wawancara dan diskusi siniar, menyampaikan presentasi akademik, serta menjelaskan materi kepada audiens beragam.',
+      source: 'Organisasi (Paradigma Student Press & Duta Bahasa Kepri), peran Host Podcast, pelayanan frontdesk magang, dan aktivitas mengajar ekstrakurikuler.',
+      evidence: [
+        { type: 'project', id: 'pbl-3-podcast', label: 'Podcast Kampus (Host)', role: 'PBL · Semester 3' },
+        { type: 'project', id: 'podcast-siniar-1', label: 'Siniar Paradigma — Episode 1', role: 'Host & Pengarah Produksi' },
+        { type: 'experience', id: 'exp-instructor-mtsn1', label: 'Instruktur Karya Tulis Ilmiah — MTsN 1 Batam', role: 'Pengalaman Profesional' },
+        { type: 'organization', id: 'org-dubas', label: 'Public Relations Officer — Duta Bahasa Kepri', role: 'Organisasi' }
+      ]
+    },
+    {
+      id: 'communication',
+      name: 'Communication',
+      featured: true,
+      level: 'Utama',
+      summary: 'Mampu menyampaikan informasi secara jelas dan persuasif, baik lisan maupun tulisan, untuk koordinasi tim kreatif, layanan klien, hingga komunikasi publik.',
+      source: 'Pelayanan frontdesk klien di Luwis Photo Studio, komunikasi publik Duta Bahasa Kepri, serta peliputan jurnalistik kampus.',
+      evidence: [
+        { type: 'experience', id: 'exp-intern-luwis', label: 'Content Creator & Asisten Frontdesk — Luwis Photo Studio', role: 'Magang · Mei 2025 – Apr 2026' },
+        { type: 'experience', id: 'exp-freelance-luwis', label: 'Freelance Content Creator & Videographer', role: 'Luwis Photo Studio' },
+        { type: 'organization', id: 'org-dubas', label: 'Public Relations Officer — Duta Bahasa Kepri', role: 'Organisasi' },
+        { type: 'experience', id: 'exp-instructor-mtsn1', label: 'Instruktur Karya Tulis Ilmiah — MTsN 1 Batam', role: 'Pengalaman Profesional' }
+      ]
+    },
+    {
+      id: 'organizational-skills',
+      name: 'Organizational Skills',
+      featured: true,
+      level: 'Utama',
+      summary: 'Berpengalaman mengelola alur kerja organisasi, membagi peran tim, menyusun jadwal produksi, dan mengawal evaluasi kinerja lintas divisi.',
+      source: 'Perjalanan tiga tahun di Paradigma Student Press (Reporter → Pemimpin Redaksi → Pembina Organisasi) serta pelaksanaan program pengabdian masyarakat.',
+      evidence: [
+        { type: 'organization', id: 'org-paradigma', label: 'Paradigma Student Press Organization', role: 'Advisor · Pimred · Reporter' },
+        { type: 'project', id: 'pengabdian-ngenang-2023', label: 'Pengabdian Masyarakat — Pulau Ngenang', role: 'Paradigma · 2023' },
+        { type: 'project', id: 'pengabdian-galang-2024', label: 'Pengabdian Masyarakat — Kampung Galang Baru', role: 'Paradigma · 2024' },
+        { type: 'experience', id: 'exp-instructor-mtsn1', label: 'Instruktur Karya Tulis Ilmiah — MTsN 1 Batam', role: 'Pengalaman Profesional' }
+      ]
+    },
+    {
+      id: 'teamwork',
+      name: 'Teamwork',
+      featured: false,
+      level: 'Kolaborasi',
+      summary: 'Bekerja efektif dalam tim lintas disiplin—baik bersama fotografer, editor, programmer game/VR, maupun jajaran pengurus organisasi.',
+      source: 'Produksi konten studio, proyek kolaboratif Project Based Learning, kepengurusan organisasi kampus, dan ikatan provinsi.',
+      evidence: [
+        { type: 'project', id: 'pbl-6-vr', label: 'Mahakarya VR Game', role: 'Juara 1 International PBL Expo' },
+        { type: 'experience', id: 'exp-intern-luwis', label: 'Magang — Luwis Photo Studio', role: 'Tim Kreatif & Frontdesk' },
+        { type: 'organization', id: 'org-paradigma', label: 'Paradigma Student Press Organization', role: 'Organisasi Kampus' },
+        { type: 'organization', id: 'org-dubas', label: 'Ikatan Duta Bahasa Provinsi Kepri', role: 'Organisasi Provinsi' }
+      ]
+    },
+    {
+      id: 'adaptability',
+      name: 'Adaptability',
+      featured: false,
+      level: 'Fleksibel',
+      summary: 'Cepat menyesuaikan diri terhadap alat produksi baru (kamera darat hingga drone aerial), perubahan format konten, serta kebutuhan proyek yang dinamis.',
+      source: 'Peralihan peran dari mahasiswa, reporter, magang frontdesk & videografer, hingga pekerja lepas multimedia.',
+      evidence: [
+        { type: 'experience', id: 'exp-freelance-luwis', label: 'Freelance Content Creator & Videographer', role: 'Ground & Aerial Drone' },
+        { type: 'experience', id: 'exp-intern-luwis', label: 'Magang — Luwis Photo Studio', role: 'Konten & Layanan Klien' },
+        { type: 'project', id: 'pbl-5-game', label: 'Game PC & Controller Custom', role: 'PBL · Unity & Arduino Uno' }
+      ]
+    },
+    {
+      id: 'problem-solving',
+      name: 'Problem Solving',
+      featured: false,
+      level: 'Praktis',
+      summary: 'Terbiasa mencari solusi cepat saat kendala produksi lapangan, menyesuaikan strategi konten berdasarkan performa audiens, dan mengatasi tantangan teknis proyek.',
+      source: 'Dinamika syuting harian, pengelolaan redaksi, serta proyek rekayasa multimedia berbasis perangkat keras dan perangkat lunak.',
+      evidence: [
+        { type: 'experience', id: 'exp-freelance-luwis', label: 'Freelance Content Creator & Videographer', role: 'Produksi Lapangan' },
+        { type: 'experience', id: 'exp-intern-luwis', label: 'Magang — Luwis Photo Studio', role: 'Optimasi Konten Reels' },
+        { type: 'project', id: 'pbl-4-baterai', label: 'Aplikasi Mobile Pengukuran Baterai', role: 'PBL · IoT & Arduino Uno' },
+        { type: 'organization', id: 'org-paradigma', label: 'Paradigma Student Press Organization', role: 'Manajemen Redaksi' }
+      ]
+    },
+    {
+      id: 'critical-thinking',
+      name: 'Critical Thinking',
+      featured: false,
+      level: 'Analitis',
+      summary: 'Mampu mengevaluasi data penelitian secara objektif, menyusun kerangka analisis konten, dan membedah argumen ilmiah secara terstruktur.',
+      source: 'Riset Tugas Akhir metode campuran (EPIC Model), evaluasi kinerja redaksi, dan pengalaman melatih kompetisi karya tulis ilmiah.',
+      evidence: [
+        { type: 'project', id: 'tugas-akhir-bts', label: 'Tugas Akhir — Efektivitas Konten BTS', role: 'EPIC Model · Skor 4,381' },
+        { type: 'experience', id: 'exp-instructor-mtsn1', label: 'Instruktur Karya Tulis Ilmiah — MTsN 1 Batam', role: 'Pembinaan Riset' },
+        { type: 'organization', id: 'org-paradigma', label: 'Paradigma Student Press Organization', role: 'Evaluasi & Editorial' }
+      ]
+    }
+  ],
+  hard: [
+    {
+      id: 'videographer',
+      name: 'Videographer (Ground & Aerial)',
+      featured: true,
+      level: 'Utama',
+      summary: 'Pengambilan gambar video profesional baik darat (Sony A7III, seri Canon, gimbal, pencahayaan dasar) maupun udara (drone DJI Mini 4 & Mini 5 Pro) untuk kebutuhan branding dan media sosial.',
+      source: 'Diperoleh dan diasah secara intensif melalui program magang serta proyek freelance di Luwis Photo Studio, ditambah proyek produksi video PBL.',
+      evidence: [
+        { type: 'experience', id: 'exp-intern-luwis', label: 'Magang — Luwis Photo Studio', role: 'Content Creator & Videographer' },
+        { type: 'experience', id: 'exp-freelance-luwis', label: 'Freelance — Luwis Photo Studio', role: 'Sony A7III, Gimbal & DJI Drone' },
+        { type: 'project', id: 'magang-bts-cinematic', label: 'Video BTS — Cinematic', role: '4,8 rb+ tayangan · Reels' },
+        { type: 'project', id: 'magang-bts-narasi', label: 'Video BTS — Narasi Fotografer', role: '11,1 rb+ tayangan · Reels' },
+        { type: 'project', id: 'pbl-3-aljabbar', label: 'Video Pembelajaran — Sekolah Al Jabbar', role: 'Live Action & 2D' }
+      ]
+    },
+    {
+      id: 'digital-marketing',
+      name: 'Digital Marketing & Content Strategy',
+      featured: true,
+      level: 'Utama',
+      summary: 'Perencanaan strategi konten media sosial, eksekusi konten BTS bernilai branding, penjadwalan publikasi, serta evaluasi performa akun Instagram dan TikTok.',
+      source: 'Magang dan proyek freelance di Luwis Photo Studio serta penelitian ilmiah Tugas Akhir mengenai efektivitas konten BTS menggunakan EPIC Model.',
+      evidence: [
+        { type: 'project', id: 'tugas-akhir-bts', label: 'Tugas Akhir — Efektivitas Konten BTS', role: 'EPIC Model · 4,381' },
+        { type: 'experience', id: 'exp-intern-luwis', label: 'Magang — Luwis Photo Studio', role: 'Riset & Performa Konten' },
+        { type: 'project', id: 'magang-side-konten', label: 'Side Konten — "Ketika Fotografer Belibet"', role: '401 rb+ tayangan' },
+        { type: 'experience', id: 'exp-freelance-luwis', label: 'Freelance — Luwis Photo Studio', role: 'Strategi Media Sosial' }
+      ]
+    },
+    {
+      id: 'writing-editorial',
+      name: 'Writing and Editorial',
+      featured: true,
+      level: 'Utama',
+      summary: 'Penulisan berita, artikel, naskah akademik, penyuntingan bahasa baku (UKBI Peringkat Unggul, skor 625), serta pengelolaan penerbitan buletin kampus.',
+      source: 'Paradigma Student Press (Reporter hingga Pemimpin Redaksi), penulisan Tugas Akhir, dan peran pembina ekstrakurikuler KTI.',
+      evidence: [
+        { type: 'organization', id: 'org-paradigma', label: 'Paradigma Student Press Organization', role: 'Editor in Chief / Pimred' },
+        { type: 'project', id: 'buletin-edisi-10', label: 'Buletin Lensa Paradigma — Edisi 10', role: 'PDF Lokal' },
+        { type: 'project', id: 'tugas-akhir-bts', label: 'Tugas Akhir — Metode Campuran', role: 'PDF Lokal' },
+        { type: 'experience', id: 'exp-instructor-mtsn1', label: 'Instruktur Karya Tulis Ilmiah — MTsN 1 Batam', role: '2022–2024' }
+      ]
+    },
+    {
+      id: 'capcut-desktop',
+      name: 'CapCut Desktop',
+      featured: false,
+      level: 'Produksi',
+      summary: 'Penyuntingan video cepat dan ritmis untuk format vertikal (Instagram Reels & TikTok), termasuk pemotongan klip, sinkronisasi musik, subtitle, dan color adjustment.',
+      source: 'Alur kerja produksi konten harian selama magang dan proyek freelance di Luwis Photo Studio serta dokumentasi kegiatan kampus.',
+      evidence: [
+        { type: 'project', id: 'magang-side-konten', label: 'Side Konten — "Ketika Fotografer Belibet"', role: '401 rb+ tayangan' },
+        { type: 'project', id: 'magang-bts-testimoni', label: 'Video BTS — Testimoni Klien', role: '5,1 rb+ tayangan' },
+        { type: 'experience', id: 'exp-intern-luwis', label: 'Magang — Luwis Photo Studio', role: 'Editing & Publikasi' },
+        { type: 'experience', id: 'exp-freelance-luwis', label: 'Freelance — Luwis Photo Studio', role: 'Produksi Konten' }
+      ]
+    },
+    {
+      id: 'adobe-premiere',
+      name: 'Basic Adobe Premiere',
+      featured: false,
+      level: 'Produksi',
+      summary: 'Penyuntingan video berdurasi lebih panjang seperti video pembelajaran, episode podcast multi-angle, serta klip sinematik dengan penggabungan aset visual.',
+      source: 'Proyek berbasis pembelajaran (PBL), produksi siniar Paradigma, serta produksi video kreatif selama freelance.',
+      evidence: [
+        { type: 'project', id: 'pbl-3-aljabbar', label: 'Video Pembelajaran — Sekolah Al Jabbar', role: 'Live Action & Ilustrasi 2D' },
+        { type: 'project', id: 'magang-bts-cinematic', label: 'Video BTS — Cinematic', role: 'Reels Sinematik' },
+        { type: 'project', id: 'podcast-siniar-1', label: 'Siniar Paradigma — Episode 1', role: 'Produksi YouTube' },
+        { type: 'experience', id: 'exp-freelance-luwis', label: 'Freelance — Luwis Photo Studio', role: 'Pengolahan Video' }
+      ]
+    },
+    {
+      id: 'photography',
+      name: 'Photography',
+      featured: false,
+      level: 'Visual',
+      summary: 'Pengambilan foto dokumentasi kegiatan, liputan jurnalistik lapangan, serta pemahaman komposisi visual di dalam dan luar ruangan.',
+      source: 'Liputan jurnalistik Paradigma Student Press, kegiatan pengabdian masyarakat, serta lingkungan kerja studio foto.',
+      evidence: [
+        { type: 'organization', id: 'org-paradigma', label: 'Paradigma Student Press Organization', role: 'Liputan & Dokumentasi' },
+        { type: 'project', id: 'pengabdian-galang-2024', label: 'Pengabdian — Kampung Galang Baru', role: '2024' },
+        { type: 'project', id: 'pengabdian-ngenang-2023', label: 'Pengabdian — Pulau Ngenang', role: '2023' }
+      ]
+    },
+    {
+      id: 'canva-editing',
+      name: 'Canva Editing & Layout',
+      featured: false,
+      level: 'Desain',
+      summary: 'Pembuatan aset komunikasi visual, materi publikasi media sosial, presentasi, serta tata letak grafis untuk buletin dan dokumentasi organisasi.',
+      source: 'Pengelolaan komunikasi visual Ikatan Duta Bahasa Provinsi Kepri, produksi buletin Paradigma, serta materi pendukung proyek kuliah.',
+      evidence: [
+        { type: 'organization', id: 'org-dubas', label: 'Public Relations Officer — Duta Bahasa Kepri', role: 'Desain & Publikasi' },
+        { type: 'project', id: 'buletin-edisi-9', label: 'Buletin Lensa Paradigma — Edisi 9', role: 'Media Cetak · PDF' },
+        { type: 'project', id: 'buletin-edisi-11', label: 'Buletin Paradigma — Edisi 11', role: 'Media Cetak · PDF' },
+        { type: 'project', id: 'pbl-2-uiux', label: 'Desain UI/UX — Pembayaran Sampah', role: 'PBL · Semester 2' }
+      ]
+    },
+    {
+      id: 'scriptwriting',
+      name: 'Scriptwriting',
+      featured: false,
+      level: 'Konten',
+      summary: 'Menyusun alur cerita, daftar pertanyaan wawancara, struktur narasi video pendek, serta naskah untuk konten edukasi dan podcast.',
+      source: 'Produksi video BTS bernarasi, panduan obrolan podcast kampus/organisasi, dan video pembelajaran Sekolah Al Jabbar.',
+      evidence: [
+        { type: 'project', id: 'magang-bts-narasi', label: 'Video BTS — Narasi Fotografer', role: 'Alur Narasi · 11,1 rb+ tayangan' },
+        { type: 'project', id: 'pbl-3-podcast', label: 'Podcast Kampus (Host)', role: 'PBL · Semester 3' },
+        { type: 'project', id: 'podcast-siniar-2', label: 'Siniar Paradigma — Episode 2', role: 'Pengarah Produksi' },
+        { type: 'project', id: 'pbl-3-aljabbar', label: 'Video Pembelajaran — Sekolah Al Jabbar', role: 'Live Action' }
+      ]
+    },
+    {
+      id: 'project-management',
+      name: 'Project Management',
+      featured: false,
+      level: 'Manajemen',
+      summary: 'Mengatur linimasa produksi konten, koordinasi lintas anggota tim, supervisi penerbitan redaksi, serta pemantauan capaian target proyek.',
+      source: 'Jabatan Pemimpin Redaksi & Pembina Paradigma Student Press, pengarah produksi siniar, serta kolaborasi PBL tim.',
+      evidence: [
+        { type: 'organization', id: 'org-paradigma', label: 'Paradigma Student Press Organization', role: 'Pemimpin Redaksi & Advisor' },
+        { type: 'project', id: 'podcast-siniar-2', label: 'Siniar Paradigma — Episode 2', role: 'Pengarah Produksi Utama' },
+        { type: 'project', id: 'pbl-6-vr', label: 'Mahakarya VR Game', role: 'Proyek Unggulan Sem 6' },
+        { type: 'experience', id: 'exp-intern-luwis', label: 'Magang — Luwis Photo Studio', role: 'Jadwal & Evaluasi Konten' }
+      ]
+    },
+    {
+      id: 'microsoft-office',
+      name: 'Microsoft Office',
+      featured: false,
+      level: 'Umum',
+      summary: 'Pengolahan dokumen laporan ilmiah, penyusunan administrasi organisasi, materi ajar bimbingan KTI, serta rekap data operasional dasar.',
+      source: 'Perkuliahan dan Tugas Akhir di Polibatam, bimbingan siswa MTsN 1 Batam, serta operasional frontdesk saat magang.',
+      evidence: [
+        { type: 'project', id: 'tugas-akhir-bts', label: 'Tugas Akhir — Efektivitas Konten BTS', role: 'Laporan & Riset' },
+        { type: 'experience', id: 'exp-instructor-mtsn1', label: 'Instruktur Karya Tulis Ilmiah — MTsN 1 Batam', role: 'Materi Bimbingan' },
+        { type: 'experience', id: 'exp-intern-luwis', label: 'Magang — Luwis Photo Studio', role: 'Asisten Admin Frontdesk' }
+      ]
+    }
+  ],
+  languages: [
+    { name: 'Indonesian', level: 'Active · UKBI Skor 625 (Unggul)' },
+    { name: 'English', level: 'Passive' }
+  ]
+};
+
+/* ============================================================
+   PENDIDIKAN (dengan detail jurusan, kesibukan & Google Maps)
+   ============================================================ */
+var EDUCATION_DATA = [
+  {
+    id: 'edu-polibatam',
+    shortLabel: 'Perguruan Tinggi',
+    institution: 'Politeknik Negeri Batam',
+    degree: 'D4 — Teknologi Rekayasa Multimedia (Bachelor of Applied Science)',
+    department: 'Jurusan Teknik Informatika',
+    gpa: 'IPK 3.90 / 4.00',
+    period: 'Jun 2022 — Jun 2026',
+    programUrl: 'https://if.polibatam.ac.id/trm/index.html',
+    summary: 'Menempuh pendidikan vokasi terapan berbasis Project Based Learning (PBL) dengan fokus produksi multimedia, konten digital, komunikasi visual, dan riset terapan.',
+    activities: [
+      'Menyelesaikan rangkaian proyek PBL Semester 2–6: UI/UX, video pembelajaran live action + ilustrasi 2D, podcast, aplikasi IoT baterai, game PC + controller Arduino, hingga Mahakarya VR Game.',
+      'Aktif selama 3 tahun di Paradigma Student Press (Reporter → Pemimpin Redaksi → Pembina), menerbitkan buletin kampus, memproduksi Siniar Paradigma, dan menjalankan 2 program pengabdian masyarakat.',
+      'Menjalani magang industri sekaligus riset Tugas Akhir metode campuran (EPIC Model) di Luwis Photo Studio, serta menjadi PR Officer Ikatan Duta Bahasa Provinsi Kepulauan Riau.',
+      'Mengajar ekstrakurikuler Karya Tulis Ilmiah di MTs Negeri 1 Batam (2022–2024) dan membimbing tim lomba majalah kampus.'
+    ],
+    address: 'Jl. Ahmad Yani, Teluk Tering, Kec. Batam Kota, Kota Batam, Kepulauan Riau 29461',
+    mapEmbedUrl: 'https://www.google.com/maps?q=Politeknik+Negeri+Batam,+Jl.+Ahmad+Yani,+Batam+Kota&z=16&output=embed',
+    mapExternalUrl: 'https://www.google.com/maps/search/?api=1&query=Politeknik+Negeri+Batam,+Jl.+Ahmad+Yani,+Batam+Kota'
+  },
+  {
+    id: 'edu-man2',
+    shortLabel: 'Pendidikan Menengah',
+    institution: 'Madrasah Aliyah Negeri 2 Batam',
+    degree: 'Senior High School — Mathematics and Natural Sciences (MIPA)',
+    department: 'Jurusan Matematika dan Ilmu Pengetahuan Alam',
+    gpa: '',
+    period: 'Jun 2019 — Apr 2022',
+    programUrl: '',
+    summary: 'Membangun fondasi akademik sains sekaligus menekuni riset ilmiah, kepenulisan, esai, dan argumentasi bahasa Indonesia yang menjadi bekal kuat di bangku kuliah.',
+    activities: [
+      'Aktif dalam kegiatan karya tulis ilmiah (KTI) hingga menembus ajang nasional Sastra 4.0 (Juara 1) dan Madrasah Young Research Supercamp / MYRES Kemenag (Top 50 Finalis).',
+      'Mengasah kemampuan berpikir kritis dan komunikasi lisan melalui kompetisi Debat Bahasa Indonesia (Finalis 2021) dan Lomba Esai ISHOC tingkat Provinsi Kepulauan Riau.'
+    ],
+    address: 'Jl. Golden Prawn, Bengkong Laut, Kota Batam, Kepulauan Riau',
+    mapEmbedUrl: 'https://www.google.com/maps?q=MAN+2+Batam,+Jalan+Golden+Prawn,+Bengkong+Laut,+Batam&z=16&output=embed',
+    mapExternalUrl: 'https://www.google.com/maps/search/?api=1&query=MAN+2+Batam,+Jalan+Golden+Prawn,+Bengkong+Laut,+Batam'
+  }
+];
+
+/* ============================================================
+   AWARDS & ACHIEVEMENTS
+   Memprioritaskan capaian masa kuliah; masa SMA dibatasi pada
+   pencapaian nasional paling relevan agar tidak mendominasi.
+   ============================================================ */
+var AWARDS_DATA = {
+  college: [
+    {
+      id: 'award-pcfest-2026',
+      group: 'edu-polibatam',
+      level: 'Nasional · 2026',
+      year: '2026',
+      badge: 'Juara 1 (Pembimbing)',
+      title: 'Juara 1 sebagai Pembimbing — Kategori Master Campus Magazine',
+      org: 'Polytechnic Creative Festival (PC Fest) · September 2026',
+      desc: 'Membimbing tim Semangat 89 hingga meraih Juara 1 Kategori Master Campus Magazine pada Polytechnic Creative Festival, 31 Agustus – 2 September 2026.',
+      actionLabel: 'Lihat Piagam (2)',
+      media: [
+        { type: 'image', src: 'assets/piagam-pcfest-2026-1.webp', alt: 'Sertifikat Juara 1 Pembimbing PC Fest 2026' },
+        { type: 'image', src: 'assets/piagam-pcfest-2026-2.webp', alt: 'Susunan Tim Semangat 89 — Ilham sebagai Pembimbing' }
+      ]
+    },
+    {
+      id: 'award-pbl-2025',
+      group: 'edu-polibatam',
+      level: 'Internasional · 2025',
+      year: '2025',
+      badge: 'Juara 1',
+      title: '1st Place — Web & Mobile Application, International PBL Expo',
+      org: 'International PBL Expo · Mahakarya VR Game · 2025',
+      desc: 'Mengembangkan Mahakarya VR Game bersama tim PBL Semester 6 hingga meraih Juara 1 pada Kategori Web and Mobile Application di International PBL Expo 2025.',
+      actionLabel: 'Lihat Piagam',
+      media: [
+        { type: 'image', src: 'assets/sertifikat-pbl-expo-2025.webp', alt: 'Juara 1 — International PBL Expo 2025' }
+      ]
+    },
+    {
+      id: 'award-pcf-2024',
+      group: 'edu-polibatam',
+      level: 'Nasional · 2024',
+      year: '2024',
+      badge: 'Juara 1',
+      title: '1st Place — Content Category, Campus Magazine Competition',
+      org: 'Polytechnic Creative Festival (PC Fest) · 2024',
+      desc: 'Meraih Juara 1 Kategori Konten pada Lomba Majalah Kampus tingkat nasional, Polytechnic Creative Festival 2024.',
+      actionLabel: 'Lihat Piagam',
+      media: [
+        { type: 'image', src: 'assets/sertifikat-pcf-2024.webp', alt: 'Juara 1 — Lomba Majalah Kampus PC Fest 2024' }
+      ]
+    },
+    {
+      id: 'award-dubas-2024',
+      group: 'edu-polibatam',
+      level: 'Provinsi · 2024',
+      year: '2024',
+      badge: 'Top 10 Finalis',
+      title: 'Top 10 Finalis — Duta Bahasa Provinsi Kepulauan Riau',
+      org: 'Balai Bahasa Provinsi Kepulauan Riau · 2024',
+      desc: 'Terpilih sebagai Top 10 Finalis Language Ambassador (Duta Bahasa) Provinsi Kepulauan Riau 2024 dan melanjutkan kiprah sebagai Public Relations Officer.',
+      actionLabel: 'Detail',
+      media: [
+        { type: 'badge', kicker: 'Top 10 · 2024', title: 'Duta Bahasa Provinsi Kepulauan Riau' }
+      ]
+    },
+    {
+      id: 'award-pcf-2023',
+      group: 'edu-polibatam',
+      level: 'Nasional · 2023',
+      year: '2023',
+      badge: 'Juara 2',
+      title: '2nd Place — News Category, Campus Magazine Competition',
+      org: 'Polytechnic Creative Festival (PC Fest) · 2023',
+      desc: 'Meraih Juara 2 Kategori Berita pada Lomba Majalah Kampus, Polytechnic Creative Festival 2023.',
+      actionLabel: 'Detail',
+      media: [
+        { type: 'badge', kicker: 'Juara 2 · 2023', title: 'PC Fest — Kategori Berita' }
+      ]
+    }
+  ],
+  highSchool: [
+    {
+      id: 'award-sastra-2021',
+      group: 'edu-man2',
+      year: '2021',
+      badge: 'Juara 1 Nasional',
+      title: 'Juara 1 — Karya Tulis Ilmiah Nasional Sastra 4.0',
+      org: 'MAN 2 Batam · 2021',
+      desc: 'Meraih Juara 1 pada Lomba Karya Tulis Ilmiah Nasional Sastra 4.0 tahun 2021.',
+      actionLabel: 'Piagam',
+      media: [
+        { type: 'image', src: 'assets/sertifikat-sastra-2021.webp', alt: 'Juara 1 — Karya Tulis Ilmiah Nasional Sastra 4.0' }
+      ]
+    },
+    {
+      id: 'award-myres-2021',
+      group: 'edu-man2',
+      year: '2021',
+      badge: 'Top 50 Nasional',
+      title: 'Top 50 Finalis — Madrasah Young Research Supercamp (MYRES)',
+      org: 'Kementerian Agama RI · 2021',
+      desc: 'Masuk Top 50 Finalis Lomba Karya Tulis Ilmiah Nasional pada program Madrasah Young Research Supercamp oleh Kementerian Agama, 2021.',
+      actionLabel: 'Piagam',
+      media: [
+        { type: 'image', src: 'assets/sertifikat-myres-2021.webp', alt: 'Top 50 Finalis — Madrasah Young Research Supercamp' }
+      ]
+    }
+  ]
+};

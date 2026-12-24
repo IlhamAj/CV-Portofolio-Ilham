@@ -13,12 +13,13 @@
   }
 
   function safePdfUrl(path){
-    return path ? encodeURI(path) : '';
+    if(!path) return '';
+    return encodeURI(path);
   }
 
   function toSheetsEmbedUrl(url){
     if(!url) return '';
-    if(/\/preview(\?|$|#)/.test(url) || /\/pubhtml(\?|$|#)/.test(url)) return url;
+    if(/\/preview(\?|$|#)/.test(url)) return url;
     var match = url.match(/https:\/\/docs\.google\.com\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
     if(match){
       return 'https://docs.google.com/spreadsheets/d/' + match[1] + '/preview';
@@ -199,7 +200,6 @@
 
       track.addEventListener('scroll', updateDots, { passive: true });
 
-      /* Drag/geser pakai mouse */
       track.addEventListener('mousedown', function(e){
         dragging = true;
         moved = false;
@@ -224,7 +224,6 @@
         }
       });
 
-      /* Klik foto nyata untuk membuka modal */
       carousel.querySelectorAll('.carousel-slide[data-gallery-idx]').forEach(function(slide){
         slide.addEventListener('click', function(){
           if(moved){ moved = false; return; }
@@ -243,7 +242,6 @@
         });
       });
 
-      /* Auto-slide halus (pause saat hover/touch/focus/reduced-motion) */
       carousel.addEventListener('mouseenter', function(){ paused = true; });
       carousel.addEventListener('mouseleave', function(){ paused = false; });
       carousel.addEventListener('focusin', function(){ paused = true; });
@@ -264,7 +262,7 @@
     });
   }
 
-  /* ---- Render Dark / Light Theme Toggle ---- */
+  /* ---- Dark / Light Theme Toggle ---- */
   var themeToggle = document.getElementById('themeToggle');
   function applyTheme(theme){
     document.documentElement.setAttribute('data-theme', theme);
@@ -301,22 +299,36 @@
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeNav(); });
   }
 
-  /* ---- Accordion helper ---- */
+  /* ---- Accordion Engine (dengan dukungan lazy-load peta Google Maps) ---- */
+  function hydrateLazyIframes(panel){
+    if(!panel) return;
+    panel.querySelectorAll('iframe[data-map-src]').forEach(function(frame){
+      if(!frame.getAttribute('src')){
+        frame.setAttribute('src', frame.getAttribute('data-map-src'));
+      }
+    });
+  }
+
+  function setAccordionOpen(btn, willOpen){
+    if(!btn) return;
+    var panelId = btn.getAttribute('aria-controls');
+    var panel = panelId ? document.getElementById(panelId) : null;
+    var item = btn.closest('.accordion-item');
+    if(!panel) return;
+    btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    panel.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
+    panel.classList.toggle('is-open', willOpen);
+    if(item) item.classList.toggle('is-open', willOpen);
+    if(willOpen) hydrateLazyIframes(panel);
+  }
+
   function bindAccordions(root){
     (root || document).querySelectorAll('.accordion-trigger').forEach(function(btn){
       if(btn.dataset.accBound === '1') return;
       btn.dataset.accBound = '1';
-      var panelId = btn.getAttribute('aria-controls');
-      var panel = panelId ? document.getElementById(panelId) : null;
-      var item = btn.closest('.accordion-item');
-      if(!panel) return;
-
       btn.addEventListener('click', function(){
         var willOpen = btn.getAttribute('aria-expanded') !== 'true';
-        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        panel.setAttribute('aria-hidden', willOpen ? 'false' : 'true');
-        panel.classList.toggle('is-open', willOpen);
-        if(item) item.classList.toggle('is-open', willOpen);
+        setAccordionOpen(btn, willOpen);
       });
     });
   }
@@ -327,12 +339,14 @@
   var toolbarEl = document.getElementById('lightboxToolbar');
   var toolbarLabelEl = document.getElementById('lightboxToolbarLabel');
   var toolbarActionsEl = document.getElementById('lightboxToolbarActions');
+  var mediaHintEl = document.getElementById('lightboxMediaHint');
   var mediaEl = document.getElementById('lightboxMedia');
   var dotsEl = document.getElementById('lightboxDots');
   var eyebrowEl = document.getElementById('lightboxEyebrow');
   var titleEl = document.getElementById('lightboxTitle');
   var metaEl = document.getElementById('lightboxMeta');
   var descEl = document.getElementById('lightboxDesc');
+  var extraEl = document.getElementById('lightboxExtra');
   var linkEl = document.getElementById('lightboxLink');
   var altLinkEl = document.getElementById('lightboxAltLink');
   var closeBtn = document.getElementById('lightboxClose');
@@ -347,6 +361,10 @@
 
   function renderToolbarForMedia(m){
     if(!toolbarEl || !toolbarLabelEl || !toolbarActionsEl) return;
+    if(mediaHintEl){
+      mediaHintEl.hidden = true;
+      mediaHintEl.textContent = '';
+    }
     if(!m || (m.type !== 'pdf' && m.type !== 'sheets')){
       toolbarEl.hidden = true;
       toolbarActionsEl.innerHTML = '';
@@ -360,6 +378,10 @@
         '<a class="action-btn" href="' + escHtml(encoded) + '" target="_blank" rel="noopener noreferrer">' + ACTION_ICONS.external + ' Buka Tab Baru</a>' +
         '<a class="action-btn is-primary" href="' + escHtml(encoded) + '" download>' + ACTION_ICONS.download + ' Unduh PDF</a>';
       toolbarEl.hidden = false;
+      if(mediaHintEl){
+        mediaHintEl.textContent = 'Jika pratinjau PDF tidak tampil (mis. perangkat seluler atau file berukuran besar), klik "Buka Tab Baru" atau "Unduh PDF".';
+        mediaHintEl.hidden = false;
+      }
       return;
     }
 
@@ -387,8 +409,14 @@
       return '<iframe src="' + src + '" title="' + escHtml(fallbackTitle || 'Video YouTube') + '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
     }
     if(m.type === 'pdf'){
-      var pdfUrl = safePdfUrl(m.src) + '#toolbar=1&navpanes=0';
-      return '<iframe src="' + escHtml(pdfUrl) + '" title="' + escHtml(m.title || fallbackTitle || 'Dokumen PDF') + '"></iframe>';
+      var pdfUrl = safePdfUrl(m.src) + '#toolbar=1&navpanes=0&view=FitH';
+      return (
+        '<div class="pdf-loading-bg" aria-hidden="true">' +
+          '<span class="pdf-spinner"></span>' +
+          '<span>Memuat dokumen PDF lokal…</span>' +
+        '</div>' +
+        '<iframe src="' + escHtml(pdfUrl) + '" title="' + escHtml(m.title || fallbackTitle || 'Dokumen PDF') + '"></iframe>'
+      );
     }
     if(m.type === 'sheets'){
       if(m.url){
@@ -456,6 +484,14 @@
     metaEl.textContent = payload.meta || '';
     descEl.textContent = payload.desc || '';
 
+    if(extraEl){
+      clearCarouselTimers(extraEl);
+      extraEl.innerHTML = payload.extraHtml || '';
+      bindToolTooltips(extraEl);
+      bindPendingButtons(extraEl);
+      initCarousels(extraEl);
+    }
+
     if(payload.link){
       linkEl.href = payload.link;
       linkEl.textContent = payload.linkLabel || 'Lihat Tautan';
@@ -510,11 +546,16 @@
     titleEl.textContent = trigger.dataset.title || '';
     metaEl.textContent = trigger.dataset.meta || '';
     descEl.textContent = trigger.dataset.desc || '';
+    if(extraEl){
+      clearCarouselTimers(extraEl);
+      extraEl.innerHTML = '';
+    }
 
     var link = trigger.dataset.link || '';
     if(link){
       linkEl.href = link;
       linkEl.textContent = trigger.dataset.linkLabel || (/\.pdf(\?|$)/i.test(link) ? 'Lihat Dokumen (PDF)' : 'Lihat Tautan');
+      linkEl.removeAttribute('download');
       linkEl.classList.add('is-shown');
     } else {
       linkEl.removeAttribute('href');
@@ -548,9 +589,14 @@
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if(extraEl){
+      clearCarouselTimers(extraEl);
+      extraEl.innerHTML = '';
+    }
     mediaEl.innerHTML = '';
     dotsEl.innerHTML = '';
     if(toolbarEl) toolbarEl.hidden = true;
+    if(mediaHintEl) mediaHintEl.hidden = true;
     lightboxPanel.classList.remove('is-pdf');
     if(lastFocusedEl && typeof lastFocusedEl.focus === 'function'){
       lastFocusedEl.focus();
@@ -581,253 +627,144 @@
       renderLightboxFromGroup();
     });
   }
+
+  /* ---- Modal Detail Keahlian ---- */
+  var skillModal = document.getElementById('skillModal');
+  var skillModalClose = document.getElementById('skillModalClose');
+  var skillModalGroup = document.getElementById('skillModalGroup');
+  var skillModalTitle = document.getElementById('skillModalTitle');
+  var skillModalLevel = document.getElementById('skillModalLevel');
+  var skillModalSummary = document.getElementById('skillModalSummary');
+  var skillModalSource = document.getElementById('skillModalSource');
+  var skillModalEvidence = document.getElementById('skillModalEvidence');
+  var lastSkillFocus = null;
+
+  function closeSkillModal(){
+    if(!skillModal || !skillModal.classList.contains('is-open')) return;
+    skillModal.classList.remove('is-open');
+    skillModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if(lastSkillFocus && typeof lastSkillFocus.focus === 'function'){
+      lastSkillFocus.focus();
+    }
+  }
+
+  function typeLabel(t){
+    if(t === 'experience') return 'Pengalaman';
+    if(t === 'organization') return 'Organisasi';
+    return 'Proyek';
+  }
+
+  function openSkillDetail(skill, groupLabel){
+    if(!skillModal || !skill) return;
+    lastSkillFocus = document.activeElement;
+    skillModalGroup.textContent = groupLabel || 'Keahlian & Kompetensi';
+    skillModalTitle.textContent = skill.name || '';
+    skillModalLevel.textContent = skill.level || 'Kompetensi';
+    skillModalSummary.textContent = skill.summary || '';
+    skillModalSource.textContent = skill.source || '';
+
+    var items = Array.isArray(skill.evidence) ? skill.evidence : [];
+    if(!items.length){
+      skillModalEvidence.innerHTML = '<p class="mono-meta">Belum ada referensi bukti terhubung.</p>';
+    } else {
+      skillModalEvidence.innerHTML = items.map(function(ev){
+        var pillCls = 'evidence-type-pill' +
+          (ev.type === 'experience' ? ' is-experience' : ev.type === 'organization' ? ' is-organization' : '');
+        return (
+          '<div class="skill-evidence-card">' +
+            '<div class="skill-evidence-main">' +
+              '<div class="skill-evidence-top">' +
+                '<span class="' + pillCls + '">' + escHtml(typeLabel(ev.type)) + '</span>' +
+                '<span class="skill-evidence-role">' + escHtml(ev.role || '') + '</span>' +
+              '</div>' +
+              '<span class="skill-evidence-title">' + escHtml(ev.label || '') + '</span>' +
+            '</div>' +
+            '<button type="button" class="skill-jump-btn" data-jump-type="' + escHtml(ev.type) + '" data-jump-id="' + escHtml(ev.id) + '">' +
+              'Lompat →' +
+            '</button>' +
+          '</div>'
+        );
+      }).join('');
+
+      skillModalEvidence.querySelectorAll('.skill-jump-btn').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var t = btn.dataset.jumpType;
+          var id = btn.dataset.jumpId;
+          closeSkillModal();
+          jumpToEvidence(t, id);
+        });
+      });
+    }
+
+    skillModal.classList.add('is-open');
+    skillModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if(skillModalClose) skillModalClose.focus();
+  }
+
+  if(skillModalClose) skillModalClose.addEventListener('click', closeSkillModal);
+  if(skillModal){
+    skillModal.addEventListener('click', function(e){ if(e.target === skillModal) closeSkillModal(); });
+  }
+
   document.addEventListener('keydown', function(e){
-    if(!lightbox || !lightbox.classList.contains('is-open')) return;
-    if(e.key === 'Escape') closeLightbox();
-    if(e.key === 'ArrowLeft' && currentGroup.length > 1) prevBtn.click();
-    if(e.key === 'ArrowRight' && currentGroup.length > 1) nextBtn.click();
+    if(e.key === 'Escape'){
+      if(skillModal && skillModal.classList.contains('is-open')){ closeSkillModal(); return; }
+      if(lightbox && lightbox.classList.contains('is-open')){ closeLightbox(); return; }
+    }
+    if(lightbox && lightbox.classList.contains('is-open')){
+      if(e.key === 'ArrowLeft' && currentGroup.length > 1) prevBtn.click();
+      if(e.key === 'ArrowRight' && currentGroup.length > 1) nextBtn.click();
+    }
   });
 
-  /* ---- Render Proyek & Portofolio (daftar kartu memanjang) ---- */
-  var projectsMount = document.getElementById('projectsMount');
-  var filterBar = document.getElementById('projectFilters');
-  var activeFilter = 'Semua';
+  /* ---- Helper Lompat ke Bukti (Proyek / Pengalaman / Organisasi) ---- */
+  function highlightElement(el){
+    if(!el) return;
+    el.classList.remove('is-highlighted');
+    void el.offsetWidth;
+    el.classList.add('is-highlighted');
+    setTimeout(function(){ el.classList.remove('is-highlighted'); }, 2800);
+  }
 
-  function openProjectPreview(p){
-    if(p.youtubeId){
-      openModalPayload({
-        eyebrow: p.category + ' · ' + p.tag,
-        title: p.title,
-        meta: p.meta,
-        desc: p.desc,
-        link: p.youtubeUrl,
-        linkLabel: 'Tonton di YouTube',
-        altLink: p.driveUrl || '',
-        altLinkLabel: 'Dokumen Google Drive',
-        media: [{ type: 'youtube', id: p.youtubeId, start: p.youtubeStart || 0 }]
-      });
+  function jumpToEvidence(type, id){
+    if(!id) return;
+    if(type === 'project'){
+      var row = document.getElementById('proj-' + id);
+      if(!row) return;
+      var parentAcc = row.closest('.accordion-item');
+      if(parentAcc){
+        var trigger = parentAcc.querySelector('.accordion-trigger');
+        setAccordionOpen(trigger, true);
+      }
+      setTimeout(function(){
+        row.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+        highlightElement(row);
+      }, 80);
       return;
     }
-    if(p.pdfSrc){
-      openModalPayload({
-        eyebrow: p.category + ' · PDF Lokal',
-        title: p.title,
-        meta: p.meta,
-        desc: p.desc,
-        link: safePdfUrl(p.pdfSrc),
-        linkLabel: 'Unduh PDF',
-        altLink: safePdfUrl(p.pdfSrc),
-        altLinkLabel: 'Buka di Tab Baru',
-        media: [{ type: 'pdf', src: p.pdfSrc, title: p.title }]
-      });
+
+    if(type === 'experience'){
+      var expItem = document.getElementById('exp-item-' + id);
+      if(!expItem) return;
+      setAccordionOpen(expItem.querySelector('.accordion-trigger'), true);
+      setTimeout(function(){
+        expItem.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+        highlightElement(expItem);
+      }, 80);
       return;
     }
-    if(p.coverImage){
-      openModalPayload({
-        eyebrow: p.category + ' · ' + p.tag,
-        title: p.title,
-        meta: p.meta,
-        desc: p.desc,
-        link: p.externalUrl || p.youtubeUrl || '',
-        linkLabel: p.externalLabel || 'Lihat Karya',
-        altLink: p.driveUrl || '',
-        altLinkLabel: 'Dokumen Google Drive',
-        media: [{ type: 'image', src: p.coverImage, alt: p.coverAlt || p.title }]
-      });
-      return;
+
+    if(type === 'organization'){
+      var orgItem = document.getElementById('org-item-' + id);
+      if(!orgItem) return;
+      setAccordionOpen(orgItem.querySelector('.accordion-trigger'), true);
+      setTimeout(function(){
+        orgItem.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+        highlightElement(orgItem);
+      }, 80);
     }
-    openModalPayload({
-      eyebrow: p.category + ' · ' + p.tag,
-      title: p.title,
-      meta: p.meta,
-      desc: p.desc,
-      media: [{
-        type: 'pending',
-        title: p.pdfPending ? 'File PDF belum tersedia' : 'Pratinjau media belum tersedia',
-        note: p.pdfPending
-          ? 'Unggah file PDF Buletin Edisi 14 ke folder assets/, lalu isi field pdfSrc pada js/projects-data.js.'
-          : 'Isi youtubeId/youtubeUrl atau coverImage pada js/projects-data.js untuk menampilkan pratinjau.'
-      }]
-    });
-  }
-
-  function renderProjectThumb(p){
-    if(p.youtubeId){
-      var thumbUrl = 'https://i.ytimg.com/vi/' + encodeURIComponent(p.youtubeId) + '/hqdefault.jpg';
-      return (
-        '<button type="button" class="project-thumb-btn" data-preview-id="' + escHtml(p.id) + '" aria-label="Putar pratinjau ' + escHtml(p.title) + '">' +
-          '<img src="' + thumbUrl + '" alt="' + escHtml(p.title) + '" loading="lazy">' +
-          '<span class="proj-play" aria-hidden="true">▶</span>' +
-        '</button>'
-      );
-    }
-    if(p.coverImage){
-      return (
-        '<button type="button" class="project-thumb-btn' + (p.isPortrait ? ' is-portrait' : '') + '" data-preview-id="' + escHtml(p.id) + '" aria-label="Perbesar ' + escHtml(p.title) + '">' +
-          '<img src="' + escHtml(p.coverImage) + '" alt="' + escHtml(p.coverAlt || p.title) + '" loading="lazy">' +
-        '</button>'
-      );
-    }
-    var pendingCls = (p.pdfPending || p.youtubePending) ? ' is-pending' : '';
-    return (
-      '<button type="button" class="project-thumb-btn" data-preview-id="' + escHtml(p.id) + '" aria-label="Buka pratinjau ' + escHtml(p.title) + '">' +
-        '<div class="proj-cover' + pendingCls + '">' +
-          '<span class="proj-cover-kicker">' + escHtml(p.coverKicker || p.tag) + '</span>' +
-          '<span class="proj-cover-title">' + escHtml(p.title) + '</span>' +
-          '<span class="proj-cover-sub">' + escHtml(p.coverSub || 'Klik untuk pratinjau') + '</span>' +
-        '</div>' +
-      '</button>'
-    );
-  }
-
-  function renderProjectActions(p){
-    var btns = [];
-
-    /* YouTube button (video preview / link) */
-    if(p.youtubeId && p.youtubeUrl){
-      btns.push(
-        '<button type="button" class="action-btn is-primary" data-preview-id="' + escHtml(p.id) + '">' + ACTION_ICONS.youtube + '<span>Preview YouTube</span></button>' +
-        '<a class="action-btn" href="' + escHtml(p.youtubeUrl) + '" target="_blank" rel="noopener noreferrer">' + ACTION_ICONS.external + '<span>Buka YouTube</span></a>'
-      );
-    } else if(p.youtubePending){
-      btns.push(
-        '<button type="button" class="action-btn is-pending" data-pending-kind="YouTube" data-pending-title="' + escHtml(p.title) + '">' + ACTION_ICONS.youtube + '<span>YouTube (lengkapi tautan)</span></button>'
-      );
-    }
-
-    /* Local PDF viewer button */
-    if(p.pdfSrc){
-      var encPdf = safePdfUrl(p.pdfSrc);
-      btns.push(
-        '<button type="button" class="action-btn is-primary" data-preview-id="' + escHtml(p.id) + '">' + ACTION_ICONS.pdf + '<span>' + escHtml(p.pdfLabel || 'Baca PDF') + '</span></button>' +
-        '<a class="action-btn" href="' + escHtml(encPdf) + '" download>' + ACTION_ICONS.download + '<span>Unduh PDF</span></a>'
-      );
-    } else if(p.pdfPending){
-      btns.push(
-        '<button type="button" class="action-btn is-pending" data-pending-kind="PDF Lokal" data-pending-title="' + escHtml(p.title) + '">' + ACTION_ICONS.pdf + '<span>PDF Edisi 14 (belum diunggah)</span></button>'
-      );
-    }
-
-    /* External reel/social link */
-    if(p.externalUrl){
-      btns.push(
-        '<a class="action-btn is-primary" href="' + escHtml(p.externalUrl) + '" target="_blank" rel="noopener noreferrer">' + ACTION_ICONS.external + '<span>' + escHtml(p.externalLabel || 'Lihat Karya') + '</span></a>'
-      );
-    }
-
-    /* Google Drive link / pending slot */
-    if(p.driveUrl){
-      btns.push(
-        '<a class="action-btn" href="' + escHtml(p.driveUrl) + '" target="_blank" rel="noopener noreferrer">' + ACTION_ICONS.drive + '<span>Google Drive</span></a>'
-      );
-    } else {
-      btns.push(
-        '<button type="button" class="action-btn is-pending" data-pending-kind="Google Drive" data-pending-title="' + escHtml(p.title) + '">' + ACTION_ICONS.drive + '<span>Google Drive (lengkapi tautan)</span></button>'
-      );
-    }
-
-    return '<div class="action-strip">' + btns.join('') + '</div>';
-  }
-
-  function renderProjectFilters(categories){
-    if(!filterBar || typeof PROJECTS === 'undefined') return;
-    var items = [{ key: 'Semua', label: 'Semua', count: PROJECTS.length }].concat(categories);
-    filterBar.innerHTML = items.map(function(item){
-      var active = item.key === activeFilter;
-      return (
-        '<button type="button" role="tab"' +
-        ' class="filter-btn' + (active ? ' is-active' : '') + '"' +
-        ' aria-selected="' + (active ? 'true' : 'false') + '"' +
-        ' data-filter="' + escHtml(item.key) + '">' +
-          '<span>' + escHtml(item.label) + '</span>' +
-          '<span class="filter-count">' + item.count + '</span>' +
-        '</button>'
-      );
-    }).join('');
-
-    filterBar.querySelectorAll('.filter-btn').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        activeFilter = btn.dataset.filter || 'Semua';
-        renderProjectFilters(categories);
-        renderProjectList();
-      });
-    });
-  }
-
-  function renderProjectList(){
-    if(!projectsMount || typeof PROJECTS === 'undefined') return;
-    clearCarouselTimers(projectsMount);
-
-    var filtered = activeFilter === 'Semua'
-      ? PROJECTS
-      : PROJECTS.filter(function(p){ return p.category === activeFilter; });
-
-    projectsMount.innerHTML = '<div class="project-list">' + filtered.map(function(p){
-      var tagCls = 'proj-tag' + (p.pdfPending ? ' is-pending' : '');
-      var roleCls = 'meta-value' + (isPlaceholderText(p.role) ? ' is-placeholder' : '');
-      var outcomeCls = 'meta-value' + (isPlaceholderText(p.outcome) ? ' is-placeholder' : '');
-
-      return (
-        '<article class="project-row" id="proj-' + escHtml(p.id) + '">' +
-          '<div class="project-row-top">' +
-            renderProjectThumb(p) +
-            '<div class="project-content">' +
-              '<div class="project-head">' +
-                '<span class="' + tagCls + '">' + escHtml(p.tag) + '</span>' +
-                '<span class="proj-category-label">' + escHtml(p.category) + '</span>' +
-              '</div>' +
-              '<h3 class="proj-title">' + escHtml(p.title) + '</h3>' +
-              '<p class="proj-desc">' + escHtml(p.desc) + '</p>' +
-              '<div class="project-meta-grid">' +
-                '<div class="meta-row">' +
-                  '<span class="meta-label">Peran &amp; Kontribusi</span>' +
-                  '<span class="' + roleCls + '">' + escHtml(p.role) + '</span>' +
-                '</div>' +
-                '<div class="meta-row">' +
-                  '<span class="meta-label">Teknologi / Tools</span>' +
-                  renderToolStrip(p.tools) +
-                '</div>' +
-                '<div class="meta-row">' +
-                  '<span class="meta-label">Hasil Akhir</span>' +
-                  '<span class="' + outcomeCls + '">' + escHtml(p.outcome) + '</span>' +
-                '</div>' +
-                '<div class="meta-row">' +
-                  '<span class="meta-label">Tautan Karya</span>' +
-                  renderProjectActions(p) +
-                '</div>' +
-              '</div>' +
-            '</div>' +
-          '</div>' +
-          renderGalleryHtml(p.gallery, p.title, 'Dokumentasi Foto') +
-        '</article>'
-      );
-    }).join('') + '</div>';
-
-    /* Fallback gambar thumbnail YouTube jika offline/gagal */
-    projectsMount.querySelectorAll('.project-thumb-btn img').forEach(function(img){
-      img.addEventListener('error', function(){
-        var btn = img.closest('.project-thumb-btn');
-        if(!btn) return;
-        var p = PROJECTS.find(function(item){ return item.id === btn.dataset.previewId; });
-        btn.innerHTML =
-          '<div class="proj-cover">' +
-            '<span class="proj-cover-kicker">' + escHtml(p ? p.tag : 'Video') + '</span>' +
-            '<span class="proj-cover-title">' + escHtml(p ? p.title : '') + '</span>' +
-            '<span class="proj-cover-sub">Klik untuk pratinjau</span>' +
-          '</div>';
-      }, { once: true });
-    });
-
-    projectsMount.querySelectorAll('[data-preview-id]').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var p = PROJECTS.find(function(item){ return item.id === btn.dataset.previewId; });
-        if(p) openProjectPreview(p);
-      });
-    });
-
-    bindPendingButtons(projectsMount);
-    bindToolTooltips(projectsMount);
-    initCarousels(projectsMount);
   }
 
   function bindPendingButtons(root){
@@ -851,6 +788,200 @@
           desc: hint,
           media: [{ type: 'pending', title: kind + ' belum tersedia', note: hint }]
         });
+      });
+    });
+  }
+
+  /* ---- Render Proyek & Portofolio (dikelompokkan berbaris seperti Pendidikan) ---- */
+  function buildProjectExtraHtml(p){
+    var roleCls = 'meta-value' + (isPlaceholderText(p.role) ? ' is-placeholder' : '');
+    var outcomeCls = 'meta-value' + (isPlaceholderText(p.outcome) ? ' is-placeholder' : '');
+    var html =
+      '<div class="meta-row">' +
+        '<span class="meta-label">Peran &amp; Kontribusi</span>' +
+        '<span class="' + roleCls + '">' + escHtml(p.role) + '</span>' +
+      '</div>' +
+      '<div class="meta-row">' +
+        '<span class="meta-label">Tools / Software</span>' +
+        renderToolStrip(p.tools) +
+      '</div>' +
+      '<div class="meta-row">' +
+        '<span class="meta-label">Hasil Akhir</span>' +
+        '<span class="' + outcomeCls + '">' + escHtml(p.outcome) + '</span>' +
+      '</div>';
+
+    if(p.driveUrl){
+      html +=
+        '<div class="meta-row">' +
+          '<span class="meta-label">Dokumen Tambahan</span>' +
+          '<div class="action-strip"><a class="action-btn" href="' + escHtml(p.driveUrl) + '" target="_blank" rel="noopener noreferrer">' + ACTION_ICONS.drive + '<span>Google Drive</span></a></div>' +
+        '</div>';
+    }
+
+    var realImgs = (p.gallery || []).filter(function(g){ return !g.placeholder && g.src; });
+    if(realImgs.length){
+      html += renderGalleryHtml(p.gallery, p.title, 'Dokumentasi Foto');
+    }
+    return html;
+  }
+
+  function openProjectPreview(p){
+    var extraHtml = buildProjectExtraHtml(p);
+
+    if(p.pdfSrc){
+      var encPdf = safePdfUrl(p.pdfSrc);
+      openModalPayload({
+        eyebrow: p.category + ' · PDF Lokal',
+        title: p.title,
+        meta: p.meta,
+        desc: p.desc,
+        extraHtml: extraHtml,
+        link: encPdf,
+        linkLabel: 'Unduh PDF',
+        altLink: encPdf,
+        altLinkLabel: 'Buka di Tab Baru',
+        media: [{ type: 'pdf', src: p.pdfSrc, title: p.title }]
+      });
+      return;
+    }
+
+    if(p.youtubeId){
+      openModalPayload({
+        eyebrow: p.category + ' · ' + p.tag,
+        title: p.title,
+        meta: p.meta,
+        desc: p.desc,
+        extraHtml: extraHtml,
+        link: p.youtubeUrl,
+        linkLabel: 'Tonton di YouTube',
+        altLink: p.driveUrl || '',
+        altLinkLabel: 'Dokumen Google Drive',
+        media: [{ type: 'youtube', id: p.youtubeId, start: p.youtubeStart || 0 }]
+      });
+      return;
+    }
+
+    if(p.coverImage){
+      openModalPayload({
+        eyebrow: p.category + ' · ' + p.tag,
+        title: p.title,
+        meta: p.meta,
+        desc: p.desc,
+        extraHtml: extraHtml,
+        link: p.externalUrl || p.youtubeUrl || '',
+        linkLabel: p.externalLabel || 'Lihat Karya',
+        altLink: p.driveUrl || '',
+        altLinkLabel: 'Dokumen Google Drive',
+        media: [{ type: 'image', src: p.coverImage, alt: p.coverAlt || p.title }]
+      });
+      return;
+    }
+
+    openModalPayload({
+      eyebrow: p.category + ' · ' + p.tag,
+      title: p.title,
+      meta: p.meta,
+      desc: p.desc,
+      extraHtml: extraHtml,
+      media: [{
+        type: 'pending',
+        title: p.pdfPending ? 'File PDF belum tersedia' : 'Pratinjau media belum tersedia',
+        note: p.pdfPending
+          ? 'File PDF Buletin Edisi 14 belum ada di folder assets/. Tambahkan file tersebut lalu isi field pdfSrc pada js/projects-data.js.'
+          : 'Isi tautan YouTube atau foto dokumentasi pada js/projects-data.js untuk menampilkan pratinjau.'
+      }]
+    });
+  }
+
+  function getProjectActionText(p){
+    if(p.pdfSrc) return 'Baca PDF →';
+    if(p.pdfPending) return 'PDF Belum Ada →';
+    if(p.youtubeId) return 'Putar Video →';
+    if(p.externalUrl) return 'Lihat Reels →';
+    return 'Detail →';
+  }
+
+  function slugifyKey(s){
+    return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
+  var projectsMount = document.getElementById('projectsMount');
+  if(projectsMount && typeof PROJECTS !== 'undefined'){
+    var groupMeta = (typeof PROJECT_CATEGORY_META !== 'undefined' && Array.isArray(PROJECT_CATEGORY_META))
+      ? PROJECT_CATEGORY_META
+      : [];
+
+    var groups = [];
+    var seenKeys = {};
+
+    groupMeta.forEach(function(m){
+      var list = PROJECTS.filter(function(p){ return p.category === m.key; });
+      if(list.length){
+        seenKeys[m.key] = true;
+        groups.push({ key: m.key, title: m.title, desc: m.desc, items: list });
+      }
+    });
+
+    PROJECTS.forEach(function(p){
+      if(!seenKeys[p.category]){
+        seenKeys[p.category] = true;
+        groups.push({
+          key: p.category,
+          title: p.category,
+          desc: '',
+          items: PROJECTS.filter(function(x){ return x.category === p.category; })
+        });
+      }
+    });
+
+    projectsMount.innerHTML = groups.map(function(g){
+      var panelId = 'panel-proj-' + slugifyKey(g.key);
+      var countLabel = g.items.length + (g.items.length === 1 ? ' karya' : ' karya');
+      var previewNames = g.items.slice(0, 2).map(function(item){ return item.title; }).join(' · ');
+      if(g.items.length > 2) previewNames += ' · +' + (g.items.length - 2) + ' lainnya';
+
+      var rowsHtml = g.items.map(function(p){
+        var rowCls = 'compact-row' + (p.pdfSrc ? ' is-pdf-row' : '') + ((p.pdfPending || p.youtubePending) ? ' is-pending-row' : '');
+        var inlineTag = '';
+        if(p.pdfSrc){
+          inlineTag = '<span class="row-tag-inline">PDF Lokal</span>';
+        } else if(p.pdfPending){
+          inlineTag = '<span class="row-tag-inline is-pending">PDF Belum Ada</span>';
+        }
+        return (
+          '<button type="button" class="' + rowCls + '" id="proj-' + escHtml(p.id) + '" data-preview-id="' + escHtml(p.id) + '">' +
+            '<span class="row-dot" aria-hidden="true"></span>' +
+            '<span class="row-title">' + escHtml(p.title) + inlineTag + '</span>' +
+            '<span class="row-meta">' + escHtml(p.tag) + '</span>' +
+            '<span class="row-action">' + escHtml(getProjectActionText(p)) + '</span>' +
+          '</button>'
+        );
+      }).join('');
+
+      return (
+        '<div class="surface-accordion accordion-item">' +
+          '<button class="accordion-trigger surface-trigger" type="button" aria-expanded="false" aria-controls="' + escHtml(panelId) + '">' +
+            '<div class="surface-trigger-head">' +
+              '<span class="surface-title">' + escHtml(g.title) + '</span>' +
+              '<span class="surface-count">' + escHtml(countLabel) + '</span>' +
+            '</div>' +
+            (g.desc ? '<p class="project-group-desc">' + escHtml(g.desc) + '</p>' : '') +
+            '<p class="surface-preview">' + escHtml(previewNames) + '</p>' +
+            '<span class="accordion-icon" aria-hidden="true"></span>' +
+          '</button>' +
+          '<div class="accordion-panel" id="' + escHtml(panelId) + '" aria-hidden="true">' +
+            '<div class="accordion-inner">' +
+              '<div class="compact-list">' + rowsHtml + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    projectsMount.querySelectorAll('[data-preview-id]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var p = PROJECTS.find(function(item){ return item.id === btn.dataset.previewId; });
+        if(p) openProjectPreview(p);
       });
     });
   }
@@ -914,7 +1045,7 @@
         : '';
 
       return (
-        '<li class="timeline-item accordion-item">' +
+        '<li class="timeline-item accordion-item" id="exp-item-' + escHtml(exp.id) + '">' +
           '<button class="accordion-trigger timeline-trigger" type="button" aria-expanded="false" aria-controls="' + escHtml(panelId) + '">' +
             '<span class="timeline-date">' + escHtml(exp.date) + '</span>' +
             '<span class="timeline-main">' +
@@ -950,6 +1081,75 @@
         '</li>'
       );
     }).join('');
+  }
+
+  /* ---- Render Keahlian & Kompetensi (Interaktif & Terhubung) ---- */
+  var skillsMount = document.getElementById('skillsMount');
+  if(skillsMount && typeof SKILLS_DATA !== 'undefined'){
+    var softList = Array.isArray(SKILLS_DATA.soft) ? SKILLS_DATA.soft : [];
+    var hardList = Array.isArray(SKILLS_DATA.hard) ? SKILLS_DATA.hard : [];
+    var langList = Array.isArray(SKILLS_DATA.languages) ? SKILLS_DATA.languages : [];
+
+    function renderSkillButtons(list, groupKey){
+      return list.map(function(s){
+        return (
+          '<button type="button" class="skill-chip-btn' + (s.featured ? ' is-featured' : '') + '"' +
+          ' data-skill-group="' + escHtml(groupKey) + '" data-skill-id="' + escHtml(s.id) + '">' +
+            escHtml(s.name) +
+          '</button>'
+        );
+      }).join('');
+    }
+
+    var langBarHtml = langList.length
+      ? (
+        '<div class="skill-lang-bar">' +
+          '<span class="skill-lang-label">Kemampuan Bahasa</span>' +
+          '<div class="skill-lang-items">' +
+            langList.map(function(l){
+              return '<span class="skill-lang-pill"><strong>' + escHtml(l.name) + '</strong><span class="mono-meta">' + escHtml(l.level) + '</span></span>';
+            }).join('') +
+          '</div>' +
+        '</div>'
+      )
+      : '';
+
+    skillsMount.innerHTML =
+      '<div class="skills-group-grid">' +
+        '<div class="skill-category-card">' +
+          '<div class="skill-category-head">' +
+            '<div>' +
+              '<h3 class="skill-category-title">Soft Skills</h3>' +
+              '<p class="skill-category-sub">Klik setiap keahlian untuk melihat penjelasan &amp; bukti terhubung.</p>' +
+            '</div>' +
+            '<span class="surface-count">' + softList.length + ' poin</span>' +
+          '</div>' +
+          '<div class="skill-interactive-grid">' + renderSkillButtons(softList, 'soft') + '</div>' +
+        '</div>' +
+        '<div class="skill-category-card">' +
+          '<div class="skill-category-head">' +
+            '<div>' +
+              '<h3 class="skill-category-title">Hard Skills</h3>' +
+              '<p class="skill-category-sub">Klik kompetensi teknis untuk meninjau sumber &amp; referensi karya.</p>' +
+            '</div>' +
+            '<span class="surface-count">' + hardList.length + ' poin</span>' +
+          '</div>' +
+          '<div class="skill-interactive-grid">' + renderSkillButtons(hardList, 'hard') + '</div>' +
+        '</div>' +
+      '</div>' +
+      langBarHtml;
+
+    skillsMount.querySelectorAll('.skill-chip-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var grp = btn.dataset.skillGroup;
+        var id = btn.dataset.skillId;
+        var arr = grp === 'soft' ? softList : hardList;
+        var found = arr.find(function(item){ return item.id === id; });
+        if(found){
+          openSkillDetail(found, grp === 'soft' ? 'Soft Skill · Keahlian Interpersonal' : 'Hard Skill · Kompetensi Teknis');
+        }
+      });
+    });
   }
 
   /* ---- Render Organisasi dan Kepemimpinan ---- */
@@ -1005,7 +1205,7 @@
         : '';
 
       return (
-        '<li class="timeline-item accordion-item">' +
+        '<li class="timeline-item accordion-item" id="org-item-' + escHtml(org.id) + '">' +
           '<button class="accordion-trigger timeline-trigger" type="button" aria-expanded="false" aria-controls="' + escHtml(panelId) + '">' +
             '<span class="timeline-date">' + escHtml(org.date) + '</span>' +
             '<span class="timeline-main">' +
@@ -1064,36 +1264,128 @@
     });
   }
 
-  /* ---- Inisialisasi Proyek & seluruh komponen dinamis ---- */
-  var catList = [];
-  if(projectsMount && typeof PROJECTS !== 'undefined'){
-    var catMap = {};
-    PROJECTS.forEach(function(p){
-      if(!catMap[p.category]){
-        catMap[p.category] = { key: p.category, label: p.category, count: 0 };
-        catList.push(catMap[p.category]);
-      }
-      catMap[p.category].count += 1;
-    });
-    renderProjectFilters(catList);
-    renderProjectList();
+  /* ---- Render Pendidikan (Sub-bagian A: detail + Google Maps embed) ---- */
+  var educationMount = document.getElementById('educationMount');
+  if(educationMount && typeof EDUCATION_DATA !== 'undefined'){
+    educationMount.innerHTML = EDUCATION_DATA.map(function(edu){
+      var panelId = 'panel-' + edu.id;
+      var pillsHtml =
+        '<span class="edu-meta-pill">' + escHtml(edu.department) + '</span>' +
+        (edu.gpa ? '<span class="edu-meta-pill is-gpa">' + escHtml(edu.gpa) + '</span>' : '');
+      var programLinkHtml = edu.programUrl
+        ? '<a class="inline-doc-btn" href="' + escHtml(edu.programUrl) + '" target="_blank" rel="noopener noreferrer">Kunjungi Laman Prodi →</a>'
+        : '';
+
+      return (
+        '<div class="surface-accordion accordion-item">' +
+          '<button class="accordion-trigger surface-trigger" type="button" aria-expanded="false" aria-controls="' + escHtml(panelId) + '">' +
+            '<div class="surface-trigger-head">' +
+              '<span class="surface-title">' + escHtml(edu.institution) + '</span>' +
+              '<span class="surface-count">' + escHtml(edu.shortLabel) + '</span>' +
+            '</div>' +
+            '<p class="surface-subtitle">' + escHtml(edu.degree) + (edu.gpa ? ' · ' + escHtml(edu.gpa) : '') + '</p>' +
+            '<span class="surface-date">' + escHtml(edu.period) + '</span>' +
+            '<span class="accordion-icon" aria-hidden="true"></span>' +
+          '</button>' +
+          '<div class="accordion-panel" id="' + escHtml(panelId) + '" aria-hidden="true">' +
+            '<div class="accordion-inner">' +
+              '<div class="edu-detail-body">' +
+                '<div class="edu-detail-col">' +
+                  '<div class="edu-meta-pills">' + pillsHtml + '</div>' +
+                  '<p class="edu-detail-summary">' + escHtml(edu.summary) + '</p>' +
+                  '<div>' +
+                    '<span class="meta-label">Ringkasan Kesibukan &amp; Fokus</span>' +
+                    '<ul class="edu-activity-list">' + edu.activities.map(function(a){ return '<li>' + escHtml(a) + '</li>'; }).join('') + '</ul>' +
+                  '</div>' +
+                  programLinkHtml +
+                '</div>' +
+                '<div class="map-card">' +
+                  '<div class="map-frame-wrap">' +
+                    '<iframe data-map-src="' + escHtml(edu.mapEmbedUrl) + '" title="Peta Lokasi ' + escHtml(edu.institution) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>' +
+                  '</div>' +
+                  '<div class="map-caption">' +
+                    '<span class="map-address">' + escHtml(edu.address) + '</span>' +
+                    '<a class="map-external-link" href="' + escHtml(edu.mapExternalUrl) + '" target="_blank" rel="noopener noreferrer">Buka di Google Maps →</a>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  /* ---- Render Awards & Achievements (Sub-bagian B: prioritas masa kuliah) ---- */
+  var awardsMount = document.getElementById('awardsMount');
+  if(awardsMount && typeof AWARDS_DATA !== 'undefined'){
+    var collegeAwards = Array.isArray(AWARDS_DATA.college) ? AWARDS_DATA.college : [];
+    var hsAwards = Array.isArray(AWARDS_DATA.highSchool) ? AWARDS_DATA.highSchool : [];
+
+    var collegeHtml =
+      '<div class="awards-group-label">' +
+        '<h4 class="awards-group-title">Prestasi Masa Kuliah — Politeknik Negeri Batam</h4>' +
+        '<span class="mono-meta">' + collegeAwards.length + ' capaian unggulan</span>' +
+      '</div>' +
+      '<div class="awards-featured-grid">' +
+        collegeAwards.map(function(a){
+          return (
+            '<button type="button" class="award-card doc-trigger"' +
+            ' data-group="' + escHtml(a.group) + '"' +
+            ' data-eyebrow="Prestasi Masa Kuliah"' +
+            ' data-title="' + escHtml(a.title) + '"' +
+            ' data-meta="' + escHtml(a.org) + '"' +
+            ' data-desc="' + escHtml(a.desc) + '"' +
+            ' data-media="' + escHtml(JSON.stringify(a.media || [])) + '">' +
+              '<div class="award-card-top">' +
+                '<span class="award-badge">' + escHtml(a.badge) + '</span>' +
+                '<span class="award-level">' + escHtml(a.level) + '</span>' +
+              '</div>' +
+              '<h5 class="award-title">' + escHtml(a.title) + '</h5>' +
+              '<p class="award-org">' + escHtml(a.org) + '</p>' +
+              '<span class="award-action">' + escHtml(a.actionLabel) + ' <span aria-hidden="true">→</span></span>' +
+            '</button>'
+          );
+        }).join('') +
+      '</div>';
+
+    var hsHtml = hsAwards.length
+      ? (
+        '<div class="awards-secondary-wrap">' +
+          '<div class="awards-group-label">' +
+            '<h4 class="awards-group-title">Prestasi Terpilih — Masa SMA</h4>' +
+            '<span class="mono-meta">MAN 2 Batam · pilihan utama</span>' +
+          '</div>' +
+          '<p class="awards-secondary-note">Menampilkan capaian ilmiah nasional paling relevan sebagai fondasi kemampuan riset dan kepenulisan.</p>' +
+          '<div class="compact-list">' +
+            hsAwards.map(function(a){
+              return (
+                '<button type="button" class="compact-row doc-trigger"' +
+                ' data-group="' + escHtml(a.group) + '"' +
+                ' data-eyebrow="Prestasi Terpilih · Masa SMA"' +
+                ' data-title="' + escHtml(a.title) + '"' +
+                ' data-meta="' + escHtml(a.org) + '"' +
+                ' data-desc="' + escHtml(a.desc) + '"' +
+                ' data-media="' + escHtml(JSON.stringify(a.media || [])) + '">' +
+                  '<span class="row-dot is-medal" aria-hidden="true"></span>' +
+                  '<span class="row-title">' + escHtml(a.title) + '</span>' +
+                  '<span class="row-meta">' + escHtml(a.year) + '</span>' +
+                  '<span class="row-action">' + escHtml(a.actionLabel) + ' <span aria-hidden="true">→</span></span>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>' +
+        '</div>'
+      )
+      : '';
+
+    awardsMount.innerHTML = collegeHtml + hsHtml;
   }
 
   /* Tombol lompat dari Organisasi -> Pengabdian Masyarakat di Proyek */
   document.querySelectorAll('.jump-project-btn').forEach(function(btn){
     btn.addEventListener('click', function(){
-      var targetFilter = btn.dataset.jumpFilter || 'Semua';
-      var targetId = btn.dataset.jumpId;
-      activeFilter = targetFilter;
-      renderProjectFilters(catList);
-      renderProjectList();
-
-      var card = targetId ? document.getElementById('proj-' + targetId) : document.getElementById('proyek');
-      if(card){
-        card.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
-        card.classList.add('is-highlighted');
-        setTimeout(function(){ card.classList.remove('is-highlighted'); }, 2200);
-      }
+      jumpToEvidence(btn.dataset.jumpType || 'project', btn.dataset.jumpId);
     });
   });
 
@@ -1131,14 +1423,19 @@
   var yearEl = document.getElementById('year');
   if(yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---- Reveal-on-scroll ringan ---- */
+  /* ---- Reveal-on-scroll sangat ringan (elemen utama selalu terlihat agar tidak terkesan hilang) ---- */
   if(!prefersReducedMotion && 'IntersectionObserver' in window){
     var revealTargets = document.querySelectorAll(
-      '.section-head, .timeline-item, .surface-accordion, .cert-card, .contact-card, .board, .sub-block'
+      '.section-head, .cert-card, .contact-card, .board, .sub-block'
     );
     revealTargets.forEach(function(el, i){
+      var rect = el.getBoundingClientRect();
+      if(rect.top < window.innerHeight * 1.15){
+        el.classList.add('is-visible');
+        return;
+      }
       el.classList.add('reveal');
-      el.style.transitionDelay = (0.03 * (i % 4)) + 's';
+      el.style.transitionDelay = (0.02 * (i % 3)) + 's';
     });
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
@@ -1147,7 +1444,11 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
-    revealTargets.forEach(function(el){ io.observe(el); });
+    }, { threshold: 0.01, rootMargin: '0px 0px 80px 0px' });
+    revealTargets.forEach(function(el){
+      if(el.classList.contains('reveal') && !el.classList.contains('is-visible')){
+        io.observe(el);
+      }
+    });
   }
 })();

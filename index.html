@@ -11,11 +11,11 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2335D0BA'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='700' fill='%2304110E' text-anchor='middle'%3EIL%3C/text%3E%3C/svg%3E">
 <!-- theme-init.js berjalan sebelum CSS agar tidak ada kedipan warna -->
-<script src="js/theme-init.js"></script>
+<script src="js/theme-init.js?v=3"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=3">
 </head>
 <body>
 
@@ -87,12 +87,10 @@
       <div class="section-head">
         <p class="eyebrow">01 — PROYEK &amp; PORTOFOLIO</p>
         <h2 class="section-heading">Proyek &amp; Portofolio</h2>
-        <p class="section-sub">Daftar karya memanjang lengkap dengan peran, ikon teknologi (arahkan/klik untuk nama), hasil akhir, tautan karya, serta slider dokumentasi foto.</p>
+        <p class="section-sub">Dikelompokkan berbaris menurut jenisnya agar rapi seperti daftar pendidikan. Klik kategori untuk membuka barisan karya, lalu klik item untuk pratinjau media, PDF lokal, peran, dan dokumentasi.</p>
       </div>
 
-      <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filter kategori proyek"></div>
-
-      <div id="projectsMount" class="projects-mount"></div>
+      <div id="projectsMount" class="accordion-stack"></div>
     </section>
 
     <!-- 02 — PENGALAMAN PROFESIONAL -->
@@ -111,85 +109,10 @@
       <div class="section-head">
         <p class="eyebrow">03 — KEAHLIAN DAN KOMPETENSI</p>
         <h2 class="section-heading">Keahlian dan Kompetensi</h2>
-        <p class="section-sub">Klik kelompok kompetensi untuk menampilkan daftar lengkap keahlian dan bahasa.</p>
+        <p class="section-sub">Dikelompokkan menjadi Soft Skills dan Hard Skills. Klik setiap poin keahlian untuk melihat penjelasan, sumber perolehan, dan bukti nyata yang terhubung ke proyek, pengalaman, atau organisasi.</p>
       </div>
 
-      <div class="accordion-stack">
-        <div class="surface-accordion accordion-item">
-          <button class="accordion-trigger surface-trigger" type="button" aria-expanded="false" aria-controls="panel-skill-soft">
-            <div class="surface-trigger-head">
-              <span class="surface-title">Soft Skills</span>
-              <span class="surface-count">7 kompetensi</span>
-            </div>
-            <p class="surface-preview">Public Speaking · Communication · Organizational Skills · +4 lainnya</p>
-            <span class="accordion-icon" aria-hidden="true"></span>
-          </button>
-          <div class="accordion-panel" id="panel-skill-soft" aria-hidden="true">
-            <div class="accordion-inner">
-              <div class="chip-list">
-                <span class="chip chip-featured">Public Speaking</span>
-                <span class="chip chip-featured">Communication</span>
-                <span class="chip chip-featured">Organizational Skills</span>
-                <span class="chip">Teamwork</span>
-                <span class="chip">Adaptability</span>
-                <span class="chip">Problem Solving</span>
-                <span class="chip">Critical Thinking</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="surface-accordion accordion-item">
-          <button class="accordion-trigger surface-trigger" type="button" aria-expanded="false" aria-controls="panel-skill-hard">
-            <div class="surface-trigger-head">
-              <span class="surface-title">Hard Skills</span>
-              <span class="surface-count">9 kompetensi</span>
-            </div>
-            <p class="surface-preview">Photography · Basic Adobe Premiere · Capcut Desktop · +6 lainnya</p>
-            <span class="accordion-icon" aria-hidden="true"></span>
-          </button>
-          <div class="accordion-panel" id="panel-skill-hard" aria-hidden="true">
-            <div class="accordion-inner">
-              <div class="chip-list">
-                <span class="chip">Microsoft Office</span>
-                <span class="chip">Photography</span>
-                <span class="chip">Basic Adobe Premiere</span>
-                <span class="chip">Capcut Desktop</span>
-                <span class="chip">Canva Editing</span>
-                <span class="chip">Scriptwriting</span>
-                <span class="chip">Project Management</span>
-                <span class="chip">Digital Marketing</span>
-                <span class="chip">Writing and Editorial</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="surface-accordion accordion-item">
-          <button class="accordion-trigger surface-trigger" type="button" aria-expanded="false" aria-controls="panel-skill-lang">
-            <div class="surface-trigger-head">
-              <span class="surface-title">Kemampuan Bahasa</span>
-              <span class="surface-count">2 bahasa</span>
-            </div>
-            <p class="surface-preview">Indonesian (Active) · English (Passive)</p>
-            <span class="accordion-icon" aria-hidden="true"></span>
-          </button>
-          <div class="accordion-panel" id="panel-skill-lang" aria-hidden="true">
-            <div class="accordion-inner">
-              <div class="lang-grid">
-                <div class="lang-item">
-                  <strong>Indonesian</strong>
-                  <span class="mono-meta">Active</span>
-                </div>
-                <div class="lang-item">
-                  <strong>English</strong>
-                  <span class="mono-meta">Passive</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div id="skillsMount" class="skills-layout"></div>
     </section>
 
     <!-- 04 — ORGANISASI DAN KEPEMIMPINAN -->
@@ -209,14 +132,14 @@
           <span class="mono-meta">Paradigma Student Press</span>
         </div>
         <div class="compact-list">
-          <button type="button" class="compact-row jump-project-btn" data-jump-filter="Pengabdian Masyarakat" data-jump-id="pengabdian-ngenang-2023">
+          <button type="button" class="compact-row jump-project-btn" data-jump-type="project" data-jump-id="pengabdian-ngenang-2023">
             <span class="row-dot" aria-hidden="true"></span>
             <span class="row-title">Pengabdian Organisasi Mahasiswa — Pulau Ngenang</span>
             <span class="row-meta">2023</span>
             <span class="row-action">Lihat di Proyek <span aria-hidden="true">→</span></span>
           </button>
 
-          <button type="button" class="compact-row jump-project-btn" data-jump-filter="Pengabdian Masyarakat" data-jump-id="pengabdian-galang-2024">
+          <button type="button" class="compact-row jump-project-btn" data-jump-type="project" data-jump-id="pengabdian-galang-2024">
             <span class="row-dot" aria-hidden="true"></span>
             <span class="row-title">Pengabdian Organisasi Mahasiswa — Kampung Galang Baru</span>
             <span class="row-meta">2024</span>
@@ -231,180 +154,31 @@
       <div class="section-head">
         <p class="eyebrow">05 — PENDIDIKAN DAN PRESTASI</p>
         <h2 class="section-heading">Pendidikan dan Prestasi</h2>
-        <p class="section-sub">Klik institusi untuk membuka daftar prestasi, lalu klik item untuk melihat piagam atau detailnya.</p>
+        <p class="section-sub">Satu navigasi yang dipisahkan secara visual menjadi riwayat pendidikan interaktif beserta lokasi kampus dan daftar penghargaan unggulan.</p>
       </div>
 
-      <div class="accordion-stack">
-        <!-- Politeknik Negeri Batam -->
-        <div class="surface-accordion accordion-item">
-          <button class="accordion-trigger surface-trigger" type="button" aria-expanded="false" aria-controls="panel-edu-polibatam">
-            <div class="surface-trigger-head">
-              <span class="surface-title">Politeknik Negeri Batam</span>
-              <span class="surface-count">5 prestasi</span>
-            </div>
-            <p class="surface-subtitle">Bachelor of Applied Science, Multimedia Engineering Technology · IPK 3.90/4.00</p>
-            <span class="surface-date">Jun 2022 — Jun 2026</span>
-            <span class="accordion-icon" aria-hidden="true"></span>
-          </button>
-          <div class="accordion-panel" id="panel-edu-polibatam" aria-hidden="true">
-            <div class="accordion-inner">
-              <div class="compact-list">
-                <button
-                  type="button"
-                  class="compact-row doc-trigger"
-                  data-group="edu-polibatam"
-                  data-eyebrow="Prestasi · Polibatam"
-                  data-title="Juara 1 sebagai Pembimbing — Campus Magazine"
-                  data-meta="Polytechnic Creative Festival · September 2026"
-                  data-desc="Membimbing tim Semangat 89 hingga meraih Juara 1 Kategori Master Campus Magazine pada Polytechnic Creative Festival, 31 Agustus – 2 September 2026."
-                  data-media='[{"type":"image","src":"assets/piagam-pcfest-2026-1.webp","alt":"Sertifikat Juara 1 Pembimbing PC Fest 2026"},{"type":"image","src":"assets/piagam-pcfest-2026-2.webp","alt":"Susunan Tim Semangat 89 — Ilham sebagai Pembimbing"}]'>
-                  <span class="row-dot is-medal" aria-hidden="true"></span>
-                  <span class="row-title">Juara 1 sebagai Pembimbing — Kategori Master Campus Magazine, PC Fest</span>
-                  <span class="row-meta">2026</span>
-                  <span class="row-action">Piagam (2) <span aria-hidden="true">→</span></span>
-                </button>
-
-                <button
-                  type="button"
-                  class="compact-row doc-trigger"
-                  data-group="edu-polibatam"
-                  data-eyebrow="Prestasi · Polibatam"
-                  data-title="Juara 1 — International PBL Expo 2025"
-                  data-meta="Web and Mobile Application Category · 2025"
-                  data-desc="Mengembangkan Mahakarya VR Game, meraih Juara 1 pada Kategori Web and Mobile Application di International PBL Expo 2025."
-                  data-media='[{"type":"image","src":"assets/sertifikat-pbl-expo-2025.webp","alt":"Juara 1 — International PBL Expo 2025"}]'>
-                  <span class="row-dot is-medal" aria-hidden="true"></span>
-                  <span class="row-title">1st Place – Web &amp; Mobile Application, International PBL Expo (Mahakarya VR Game)</span>
-                  <span class="row-meta">2025</span>
-                  <span class="row-action">Piagam <span aria-hidden="true">→</span></span>
-                </button>
-
-                <button
-                  type="button"
-                  class="compact-row doc-trigger"
-                  data-group="edu-polibatam"
-                  data-eyebrow="Prestasi · Polibatam"
-                  data-title="Juara 1 — Lomba Majalah Kampus"
-                  data-meta="Kategori Konten · Polytechnic Creative Festival 2024"
-                  data-desc="Meraih Juara 1 Kategori Konten pada Lomba Majalah Kampus, Polytechnic Creative Festival 2024."
-                  data-media='[{"type":"image","src":"assets/sertifikat-pcf-2024.webp","alt":"Juara 1 — Lomba Majalah Kampus PC Fest 2024"}]'>
-                  <span class="row-dot is-medal" aria-hidden="true"></span>
-                  <span class="row-title">1st Place in Content Category, Campus Magazine Competition, PC Fest</span>
-                  <span class="row-meta">2024</span>
-                  <span class="row-action">Piagam <span aria-hidden="true">→</span></span>
-                </button>
-
-                <button
-                  type="button"
-                  class="compact-row doc-trigger"
-                  data-group="edu-polibatam"
-                  data-eyebrow="Prestasi · Polibatam"
-                  data-title="Top 10 Finalis Duta Bahasa"
-                  data-meta="Provinsi Kepulauan Riau · 2024"
-                  data-desc="Masuk Top 10 Finalis Language Ambassador (Duta Bahasa) Provinsi Kepulauan Riau 2024."
-                  data-media='[{"type":"badge","kicker":"Top 10 · 2024","title":"Duta Bahasa Provinsi Kepulauan Riau"}]'>
-                  <span class="row-dot is-medal" aria-hidden="true"></span>
-                  <span class="row-title">Top 10 Finalist of Language Ambassador, Riau Islands Province</span>
-                  <span class="row-meta">2024</span>
-                  <span class="row-action">Detail <span aria-hidden="true">→</span></span>
-                </button>
-
-                <button
-                  type="button"
-                  class="compact-row doc-trigger"
-                  data-group="edu-polibatam"
-                  data-eyebrow="Prestasi · Polibatam"
-                  data-title="Juara 2 — Lomba Majalah Kampus"
-                  data-meta="Kategori Berita · Polytechnic Creative Festival 2023"
-                  data-desc="Meraih Juara 2 Kategori Berita pada Lomba Majalah Kampus, Polytechnic Creative Festival 2023."
-                  data-media='[{"type":"badge","kicker":"Juara 2 · 2023","title":"PCFest — Kategori Berita"}]'>
-                  <span class="row-dot is-medal" aria-hidden="true"></span>
-                  <span class="row-title">2nd Place in News Category, Campus Magazine Competition, PC Fest</span>
-                  <span class="row-meta">2023</span>
-                  <span class="row-action">Detail <span aria-hidden="true">→</span></span>
-                </button>
-              </div>
-            </div>
+      <!-- Sub-bagian A: Pendidikan -->
+      <div class="edu-split-block edu-block" id="pendidikanSub">
+        <div class="edu-split-head">
+          <div>
+            <span class="edu-split-kicker">Sub-bagian A · Riwayat Akademik</span>
+            <h3 class="edu-split-title">Pendidikan</h3>
           </div>
+          <span class="mono-meta">Klik institusi untuk detail &amp; peta lokasi</span>
         </div>
+        <div id="educationMount" class="accordion-stack"></div>
+      </div>
 
-        <!-- MAN 2 Batam -->
-        <div class="surface-accordion accordion-item">
-          <button class="accordion-trigger surface-trigger" type="button" aria-expanded="false" aria-controls="panel-edu-man2">
-            <div class="surface-trigger-head">
-              <span class="surface-title">Madrasah Aliyah Negeri 2 Batam</span>
-              <span class="surface-count">4 prestasi</span>
-            </div>
-            <p class="surface-subtitle">Senior High School, Mathematics and Natural Sciences Major</p>
-            <span class="surface-date">Jun 2019 — Apr 2022</span>
-            <span class="accordion-icon" aria-hidden="true"></span>
-          </button>
-          <div class="accordion-panel" id="panel-edu-man2" aria-hidden="true">
-            <div class="accordion-inner">
-              <div class="compact-list">
-                <button
-                  type="button"
-                  class="compact-row doc-trigger"
-                  data-group="edu-man2"
-                  data-eyebrow="Prestasi · MAN 2 Batam"
-                  data-title="Juara 1 — Karya Tulis Ilmiah Nasional Sastra 4.0"
-                  data-meta="2021"
-                  data-desc="Meraih Juara 1 pada Lomba Karya Tulis Ilmiah Nasional Sastra 4.0 tahun 2021."
-                  data-media='[{"type":"image","src":"assets/sertifikat-sastra-2021.webp","alt":"Juara 1 — Karya Tulis Ilmiah Nasional Sastra 4.0"}]'>
-                  <span class="row-dot is-medal" aria-hidden="true"></span>
-                  <span class="row-title">1st Place, National Scientific Writing Competition Sastra 4.0</span>
-                  <span class="row-meta">2021</span>
-                  <span class="row-action">Piagam <span aria-hidden="true">→</span></span>
-                </button>
-
-                <button
-                  type="button"
-                  class="compact-row doc-trigger"
-                  data-group="edu-man2"
-                  data-eyebrow="Prestasi · MAN 2 Batam"
-                  data-title="Top 50 Finalis — Madrasah Young Research Supercamp"
-                  data-meta="Kementerian Agama · 2021"
-                  data-desc="Masuk Top 50 Finalis Lomba Karya Tulis Ilmiah Nasional pada program Madrasah Young Research Supercamp oleh Kementerian Agama, 2021."
-                  data-media='[{"type":"image","src":"assets/sertifikat-myres-2021.webp","alt":"Top 50 Finalis — Madrasah Young Research Supercamp"}]'>
-                  <span class="row-dot is-medal" aria-hidden="true"></span>
-                  <span class="row-title">Top 50 Finalist, Madrasah Young Research Supercamp (Kemenag)</span>
-                  <span class="row-meta">2021</span>
-                  <span class="row-action">Piagam <span aria-hidden="true">→</span></span>
-                </button>
-
-                <button
-                  type="button"
-                  class="compact-row doc-trigger"
-                  data-group="edu-man2"
-                  data-eyebrow="Prestasi · MAN 2 Batam"
-                  data-title="Finalis — Lomba Debat Bahasa Indonesia"
-                  data-meta="2021"
-                  data-desc="Menjadi finalis pada Lomba Debat Bahasa Indonesia tahun 2021."
-                  data-media='[{"type":"badge","kicker":"Finalis · 2021","title":"Debat Bahasa Indonesia"}]'>
-                  <span class="row-dot is-medal" aria-hidden="true"></span>
-                  <span class="row-title">Finalist, Indonesian Language Debate Competition</span>
-                  <span class="row-meta">2021</span>
-                  <span class="row-action">Detail <span aria-hidden="true">→</span></span>
-                </button>
-
-                <button
-                  type="button"
-                  class="compact-row doc-trigger"
-                  data-group="edu-man2"
-                  data-eyebrow="Prestasi · MAN 2 Batam"
-                  data-title="Peserta Lomba Esai — ISHOC 2022"
-                  data-meta="Madrasah Aliyah Insan Cendekia Kota Batam · Februari 2022"
-                  data-desc="Peserta Lomba Esai tingkat SMA/SMK/MA se-Provinsi Kepulauan Riau dalam event ISHOC (inSearch of Cendekia) 2022 yang diselenggarakan Madrasah Aliyah Insan Cendekia Kota Batam."
-                  data-media='[{"type":"image","src":"assets/sertifikat-esai-ishoc-2022.webp","alt":"Sertifikat Peserta Lomba Esai ISHOC 2022"}]'>
-                  <span class="row-dot is-medal" aria-hidden="true"></span>
-                  <span class="row-title">Peserta Lomba Esai se-Provinsi Kepri, ISHOC 2022</span>
-                  <span class="row-meta">2022</span>
-                  <span class="row-action">Piagam <span aria-hidden="true">→</span></span>
-                </button>
-              </div>
-            </div>
+      <!-- Sub-bagian B: Awards & Achievements -->
+      <div class="edu-split-block awards-block" id="prestasiSub">
+        <div class="edu-split-head">
+          <div>
+            <span class="edu-split-kicker is-medal">Sub-bagian B · Capaian Kompetisi</span>
+            <h3 class="edu-split-title">Awards &amp; Achievements</h3>
           </div>
+          <span class="mono-meta">Memprioritaskan masa kuliah</span>
         </div>
+        <div id="awardsMount"></div>
       </div>
     </section>
 
@@ -533,6 +307,7 @@
         <span class="lightbox-toolbar-label" id="lightboxToolbarLabel">Pratinjau Dokumen</span>
         <div class="lightbox-toolbar-actions" id="lightboxToolbarActions"></div>
       </div>
+      <div class="lightbox-media-hint" id="lightboxMediaHint" hidden></div>
       <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Item sebelumnya">❮</button>
       <div class="lightbox-media" id="lightboxMedia"></div>
       <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Item berikutnya">❯</button>
@@ -543,6 +318,7 @@
       <h3 class="lightbox-title" id="lightboxTitle"></h3>
       <p class="lightbox-meta" id="lightboxMeta"></p>
       <p class="lightbox-desc" id="lightboxDesc"></p>
+      <div class="lightbox-extra" id="lightboxExtra"></div>
       <div class="lightbox-links">
         <a class="lightbox-link" id="lightboxLink" target="_blank" rel="noopener noreferrer">Lihat Proyek</a>
         <a class="lightbox-link is-secondary" id="lightboxAltLink" target="_blank" rel="noopener noreferrer">Buka di Tab Baru</a>
@@ -551,7 +327,33 @@
   </div>
 </div>
 
-<script src="js/projects-data.js"></script>
-<script src="js/script.js"></script>
+<!-- Modal detail Keahlian & Kompetensi (interaktif & terhubung ke bukti nyata) -->
+<div class="lightbox skill-modal" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="skillModalTitle" aria-hidden="true">
+  <div class="skill-modal-panel">
+    <button class="lightbox-close" id="skillModalClose" type="button" aria-label="Tutup detail keahlian">×</button>
+    <div class="skill-modal-head">
+      <span class="lightbox-eyebrow" id="skillModalGroup">Keahlian</span>
+      <h3 class="skill-modal-title" id="skillModalTitle"></h3>
+      <span class="skill-modal-badge" id="skillModalLevel"></span>
+    </div>
+    <div class="skill-modal-body">
+      <div class="skill-detail-block">
+        <span class="meta-label">Penjelasan Keahlian</span>
+        <p class="skill-detail-text" id="skillModalSummary"></p>
+      </div>
+      <div class="skill-detail-block">
+        <span class="meta-label">Sumber Perolehan</span>
+        <p class="skill-detail-text" id="skillModalSource"></p>
+      </div>
+      <div class="skill-detail-block">
+        <span class="meta-label">Bukti Nyata &amp; Referensi Terhubung</span>
+        <div class="skill-evidence-list" id="skillModalEvidence"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/projects-data.js?v=3"></script>
+<script src="js/script.js?v=3"></script>
 </body>
 </html>
