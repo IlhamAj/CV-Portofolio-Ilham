@@ -98,51 +98,51 @@ var PROJECTS = [
     desc: 'Meraih Juara 1 pada Kategori Web and Mobile Application, International PBL Expo 2025.',
     link: 'https://www.youtube.com/watch?v=gHbNmALSW60',
     isTemplate: false,
-    media: [{ type: 'youtube', id: 'gHbNmALSW60', start: 0 }, { type: 'image', src: 'assets/sertifikat-pbl-expo-2025.jpg', alt: 'Sertifikat Juara 1 International PBL Expo 2025' }]
+    media: [{ type: 'youtube', id: 'gHbNmALSW60', start: 0 }, { type: 'image', src: 'assets/sertifikat-pbl-expo-2025.webp', alt: 'Sertifikat Juara 1 International PBL Expo 2025' }]
   },
   {
     category: 'Proyek Magang',
     categoryNote: 'Semester 7',
     tag: 'Magang',
     title: 'Video BTS — Testimoni Klien',
-    meta: 'Magang · Semester 7 · Luwis Photo Studio',
+    meta: 'Magang · Semester 7 · Luwis Photo Studio · 5,1 rb+ tayangan',
     desc: 'Video behind the scenes dengan format testimoni natural dari klien, diproduksi selama program magang di Luwis Photo Studio.',
     link: 'https://www.instagram.com/reel/DVnHFQWCAA7/',
     isTemplate: false,
-    media: [{ type: 'placeholder', label: '🎬<br>Video BTS<br>Testimoni Klien' }]
+    media: [{ type: 'image', src: 'assets/video-bts-testimoni.webp', alt: 'Thumbnail Video BTS Testimoni Klien — Luwis Photo Studio' }]
   },
   {
     category: 'Proyek Magang',
     categoryNote: 'Semester 7',
     tag: 'Magang',
     title: 'Video BTS — Narasi Fotografer',
-    meta: 'Magang · Semester 7 · Luwis Photo Studio',
+    meta: 'Magang · Semester 7 · Luwis Photo Studio · 11,1 rb+ tayangan',
     desc: 'Video behind the scenes dengan format narasi langsung dari sudut pandang fotografer, diproduksi selama program magang di Luwis Photo Studio.',
     link: 'https://www.instagram.com/reel/DVSfMW3CGDe/',
     isTemplate: false,
-    media: [{ type: 'placeholder', label: '🎬<br>Video BTS<br>Narasi Fotografer' }]
+    media: [{ type: 'image', src: 'assets/video-bts-narasi-fg.webp', alt: 'Thumbnail Video BTS Narasi Fotografer — Luwis Photo Studio' }]
   },
   {
     category: 'Proyek Magang',
     categoryNote: 'Semester 7',
     tag: 'Magang',
     title: 'Video BTS — Cinematic',
-    meta: 'Magang · Semester 7 · Luwis Photo Studio',
+    meta: 'Magang · Semester 7 · Luwis Photo Studio · 4,8 rb+ tayangan',
     desc: 'Video behind the scenes dengan format sinematik, diproduksi selama program magang di Luwis Photo Studio.',
     link: 'https://www.instagram.com/reel/DVILYiECA7L/',
     isTemplate: false,
-    media: [{ type: 'placeholder', label: '🎬<br>Video BTS<br>Cinematic' }]
+    media: [{ type: 'image', src: 'assets/video-bts-musik.webp', alt: 'Thumbnail Video BTS Cinematic — Luwis Photo Studio' }]
   },
   {
     category: 'Proyek Magang',
     categoryNote: 'Semester 7',
     tag: 'Magang',
     title: 'Video Side Konten Studio',
-    meta: 'Magang · Semester 7 · Luwis Photo Studio',
-    desc: 'Konten pendukung studio yang diproduksi selama program magang di Luwis Photo Studio.',
+    meta: 'Magang · Semester 7 · Luwis Photo Studio · 401 rb+ tayangan',
+    desc: 'Konten pendukung studio bertajuk "Ketika Fotografer Belibet" yang meraih 401 rb+ tayangan selama program magang di Luwis Photo Studio.',
     link: 'https://www.instagram.com/reel/DUms2ciiO4E/',
     isTemplate: false,
-    media: [{ type: 'placeholder', label: '🎬<br>Video Side<br>Konten Studio' }]
+    media: [{ type: 'image', src: 'assets/video-content-studio.webp', alt: 'Thumbnail Video Side Konten Studio — Luwis Photo Studio' }]
   },
   {
     category: 'Proyek Organisasi — Media Cetak',

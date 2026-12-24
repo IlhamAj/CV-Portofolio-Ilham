@@ -17,7 +17,7 @@
         return '<div class="media-slot"><iframe src="' + src + '" title="' + escAttr(title) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>';
       }
       if(m.type === 'image'){
-        return '<div class="media-slot"><img src="' + escAttr(m.src) + '" alt="' + escAttr(m.alt) + '"></div>';
+        return '<div class="media-slot"><img src="' + escAttr(m.src) + '" alt="' + escAttr(m.alt) + '" loading="lazy"></div>';
       }
       if(m.type === 'embed'){
         return '<div class="media-slot"><iframe src="' + escAttr(m.src) + '" title="' + escAttr(title) + '" loading="lazy" allowfullscreen></iframe></div>';
@@ -526,6 +526,7 @@
     var link = card.dataset.link || '';
     if(link){
       linkEl.href = link;
+      linkEl.textContent = /\.pdf(\?|$)/i.test(link) ? '📄 Lihat Sertifikat (PDF)' : '🔗 Lihat Proyek';
       linkEl.classList.add('is-shown');
     } else {
       linkEl.removeAttribute('href');
@@ -550,6 +551,8 @@
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    mediaEl.innerHTML = '';
+    dotsEl.innerHTML = '';
   }
 
   document.querySelectorAll('.doc-card').forEach(function(card){

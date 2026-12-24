@@ -512,6 +512,23 @@ main{padding-top:64px;}
 .media-slot img, .media-slot video, .media-slot iframe{width:100%; height:100%; object-fit:cover; border:none; display:block;}
 .media-slot-label{font-family:var(--font-mono); font-size:0.68rem; color:var(--text-faint); text-align:center; padding:0 1rem; line-height:1.6;}
 .media-slot.compact{aspect-ratio:4/3;}
+.media-slot.is-badge{
+  border-style:solid; border-color:var(--border-soft);
+  background:linear-gradient(145deg, var(--surface-2) 0%, var(--surface) 100%);
+  flex-direction:column; gap:0.45rem; padding:1rem; text-align:center;
+}
+.achieve-badge-icon{
+  font-family:var(--font-mono); font-size:0.72rem; font-weight:600;
+  letter-spacing:0.12em; text-transform:uppercase;
+  color:var(--accent); background:var(--accent-soft); border:1px solid var(--accent);
+  padding:0.28rem 0.65rem; border-radius:999px;
+}
+.achieve-badge-title{
+  font-family:var(--font-display); font-size:0.9rem; font-weight:600; color:var(--text-muted);
+  max-width:20ch; line-height:1.3;
+}
+.achieve-card .media-gallery{aspect-ratio:4/3;}
+.achieve-card .media-gallery .media-slot{height:100%;}
 
 .maximize-btn{
   position:absolute; top:8px; right:8px; z-index:2;
@@ -543,6 +560,7 @@ main{padding-top:64px;}
 .lightbox-media-col{position:relative; display:flex; flex-direction:column; background:#04070a;}
 .lightbox-media{background:#04070a; min-height:280px; flex:1;}
 .lightbox-media .media-slot{border:none; border-radius:0; aspect-ratio:auto; height:100%;}
+.lightbox-media .media-slot img{object-fit:contain; max-height:76vh; background:#04070a;}
 .lightbox-dots{display:flex; justify-content:center; gap:0.4rem; padding:0.7rem 0;}
 .lightbox-dots .lb-dot{
   width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.3);
@@ -762,6 +780,8 @@ main{padding-top:64px;}
 }
 .proj-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap:0.9rem;}
 .proj-compact .media-slot{aspect-ratio:1/1;}
+.proj-compact[data-eyebrow="Magang"] .media-slot{background:#090D12;}
+.proj-compact[data-eyebrow="Magang"] .media-slot img{object-fit:contain;}
 .proj-compact-body{padding:0.65rem 0.75rem 0.85rem 0.75rem; display:flex; flex-direction:column; gap:0.4rem;}
 .proj-compact-body .proj-tag{font-size:0.62rem; padding:0.18rem 0.5rem;}
 .proj-compact-body .proj-title{font-size:0.85rem; line-height:1.3;}
